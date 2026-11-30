@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résumé · Evan Nalu Foster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#050505;--card:#0b0b0b;--line:rgba(200,245,66,.35);--line-soft:rgba(200,245,66,.16);--lime:#c6f542;--orange:#f5a742;--ink:#f2f2f2;--body:#b5b5b5;--meta:#8f8f8f;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--body);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--lime);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+.topnav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.topnav .who{color:var(--ink);font-weight:600}
+.topnav .links a{margin-left:18px;color:var(--body);font-size:14px}
+.topnav .links a:hover{color:var(--lime)}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:28px 30px;margin-bottom:16px}
+h1{color:var(--ink);font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 8px;letter-spacing:-1px}
+h1 span{background:linear-gradient(90deg,var(--lime),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--ink);font-weight:500;margin:0 0 6px}
+.links-row{font-size:14px}
+.links-row a{margin-right:16px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.jump a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--ink)}
+h2{color:var(--lime);font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 14px}
+.job{padding:14px 0;border-top:1px solid #1c1c1c}
+.job:first-of-type{border-top:0;padding-top:0}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.org{color:var(--ink);font-weight:700}
+.role{color:var(--orange);font-weight:500}
+.date{color:var(--meta);font-size:14px;white-space:nowrap}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+li::marker{color:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#121212;border:1px solid #222;border-radius:10px;padding:4px 12px;font-size:14px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.card{padding:22px 20px}}
+footer{text-align:center;color:var(--meta);font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Primary">
+    <span class="who">Evan Nalu Foster</span>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#flagship">Work</a>
+      <a href="index.html#open-source">Open source</a>
+      <a href="resume.html">Résumé</a>
+    </div>
+  </nav>
+
+  <header class="card">
+    <h1>Evan Nalu <span>Foster</span></h1>
+    <p class="tag">AI Solution Engineer · AI Foundry @ BYU · Provo, UT</p>
+    <p class="links-row">
+      <a href="https://www.linkedin.com/in/evan-nalu-foster">LinkedIn</a>
+      <a href="https://github.com/NaluKicks-808">GitHub</a>
+    </p>
+    <div class="jump">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#awards">Awards</a>
+    </div>
+  </header>
+
+  <section class="card" id="education">
+    <h2>Education</h2>
+    <div class="row"><span class="org">Brigham Young University, Marriott School of Business</span><span class="date">Expected Apr 2028</span></div>
+    <p>Bachelor's candidate, Pre-Business · GPA 3.80 · Transferred from BYU–Hawaii (David O. McKay full-tuition scholarship)</p>
+  </section>
+
+  <section class="card" id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="row"><span><span class="org">Visp</span> · <span class="role">AI Solution Engineer (independent contractor)</span></span><span class="date">Aug 2026 – Present</span></div>
+      <ul>
+        <li>Join the development team's daily scrum and sprint cadence and work on live systems at a 30-year-old billing and operations platform for internet service providers.</li>
+        <li>Built the company's second brain: a hosted MCP server with OAuth sign-in, three permission roles, an audit trail and connectors for both Claude and ChatGPT, covered by 128 automated checks.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><span><span class="org">Nalu Agency LLC</span> · <span class="role">Founder</span></span><span class="date">May 2026 – Present</span></div>
+      <ul>
+        <li>Build and ship AI systems for businesses end to end: phone receptionists, knowledge bases, intake tools and websites.</li>
+        <li>Launched a 24/7 AI phone receptionist for the first paying client, a salon, in July 2026: quoted services, checked live availability and captured bookings, with pricing computed on the server so the model never handled money.</li>
+        <li>Built a receptionist proof of concept for a fiber internet provider that reads the subscriber's line status before it speaks; measured real cost at about $0.08 a call minute and shipped a scanner that checks every transcript for prompt leaks.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><span><span class="org">AI Foundry @ BYU</span> · <span class="role">Forward Deployed AI Engineer</span></span><span class="date">Sep 2026 – Present</span></div>
+      <ul>
+        <li>Build production AI systems for paying clients inside a limited-enrollment consulting firm at BYU Marriott.</li>
+        <li>Run the Visp engagement end to end and manage its team of two developers.</li>
+        <li>Sourced client projects for the Foundry, including Visp, and pitched them to the cohort.</li>
+        <li>Proposed and built Foundry Library, a shared set of Claude Code skills any member installs with one command.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><span><span class="org">BYU Marriott School of Business</span> · <span class="role">Teaching Assistant, MSB 490R</span></span><span class="date">Sep 2026 – Present</span></div>
+      <ul>
+        <li>Support a course on applying AI across eleven functional areas of business; troubleshoot students' AI tooling and access.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><span><span class="org">Missionary Training Center</span> · <span class="role">In-Field Mentor (part-time)</span></span><span class="date">Feb 2026 – Present</span></div>
+      <ul>
+        <li>Coach 13 to 17 new missionary companionships at a time across six Asian countries, about 60 video sessions a month.</li>
+        <li>Built a three-database Notion system that turns each session's goals into dated 2-day and 5-day follow-up tasks.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><span><span class="org">Cambodia Phnom Penh Mission</span> · <span class="role">Full-time volunteer missionary</span></span><span class="date">Oct 2023 – Dec 2025</span></div>
+      <ul>
+        <li>Organized missionaries to post videos consistently: about 70 million views a month, up 500%+ on the prior program.</li>
+        <li>Certified 40+ instructors through a train-the-trainer program.</li>
+        <li>Taught and led in Khmer for two years, finishing as Assistant to the President.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><span><span class="org">Lending Pond</span> · <span class="role">Co-Founder &amp; CEO</span></span><span class="date">Oct 2021 – Sep 2023</span></div>
+      <ul>
+        <li>Co-founded at 16 a peer-to-peer lending protocol on the Cardano blockchain that let holders borrow against digital assets through smart-contract escrow: $6M+ in loans, about $10M peak total value locked, $20K in monthly revenue.</li>
+        <li>Raised $200K in 45 minutes in a membership-pass sale and about $150K from a 3,000-piece collection; led a team of four.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="projects">
+    <h2>Projects</h2>
+    <div class="job">
+      <div class="row"><span class="org">Second brain</span><span class="date">Jul 2026 – Present</span></div>
+      <ul><li>Built a personal knowledge base a language model maintains: 286 wiki pages over 307 source records, search-first retrieval that cut query cost about 6x, a hosted MCP server, about 3,000 automated tests.</li></ul>
+    </div>
+    <div class="job">
+      <div class="row"><span class="org">Sunny</span><span class="date">Aug 2026</span></div>
+      <ul><li>Shipped a real-time two-player web app for long-distance couples at <a href="https://www.isthebestpersonintheworld.com">isthebestpersonintheworld.com</a>: 16 activities and a live photobooth on Fly.io and Supabase, 3,600+ unit tests.</li></ul>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="skills">
+      <h2>Skills</h2>
+      <div class="chips">
+        <span>Agentic development</span><span>Claude Code</span><span>Prompt &amp; context engineering</span><span>MCP servers</span><span>Evals &amp; test suites</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Supabase</span><span>Redis</span><span>Vercel</span><span>Fly.io</span><span>Vapi</span><span>Git &amp; GitHub</span><span>Notion</span>
+      </div>
+    </section>
+    <section class="card" id="awards">
+      <h2>Awards &amp; Languages</h2>
+      <ul>
+        <li>Pacific Business News Inno Under 25 (2022)</li>
+        <li>1st of 40+ teams, BYU–Hawaii Great Ideas competition (2022)</li>
+        <li>Rollins Center validation grant for Y Match, BYU (2026)</li>
+        <li>English (native) · Khmer (professional working proficiency)</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer><a href="#education">Back to top</a> · <a href="index.html">Home</a></footer>
+</div>
+</body>
+</html>

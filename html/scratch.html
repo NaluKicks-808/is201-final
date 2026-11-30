@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evan's Island Eats</title>
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+    <!-- Fixed top bar: navigation back to the professional pages -->
+    <div id="topbar">
+        <span class="brand">Evan's Island Eats</span>
+        <div>
+            <a href="../index.html">Home</a>
+            <a href="../resume.html">Résumé</a>
+            <a href="shave-ice-rush.html">Shave Ice Rush</a>
+        </div>
+    </div>
+
+    <div id="page">
+        <!-- Sidebar: on-page anchors -->
+        <div id="sidebar">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#home-foods">Foods from home</a></li>
+                <li><a href="#order">How to order shave ice</a></li>
+                <li><a href="#video">The video</a></li>
+                <li><a href="#tourism">Hawaiʻi tourism data</a></li>
+                <li><a href="#app">My web app</a></li>
+            </ul>
+        </div>
+
+        <div id="content">
+            <div class="card">
+                <h1>Food from home</h1>
+                <p>I grew up in Hawaiʻi. This page is about the food I miss most at BYU, and the one dessert I will defend forever: shave ice. (Not "shaved." Shave.)</p>
+            </div>
+
+            <div class="card" id="home-foods">
+                <div class="badge">Top 3</div>
+                <h2>Foods I miss from home</h2>
+                <div class="pics">
+                    <img src="images/shave-ice.svg" alt="Rainbow shave ice in a paper cone" width="240">
+                    <img src="images/spam-musubi.svg" alt="Spam musubi wrapped in nori" width="300">
+                </div>
+                <ul>
+                    <li>Shave ice</li>
+                    <li>Spam musubi</li>
+                    <li>Poke</li>
+                </ul>
+            </div>
+
+            <div class="card" id="order">
+                <div class="badge">Local tip</div>
+                <h2>How to order shave ice like a local</h2>
+                <ol>
+                    <li>Pick your size (small is never small).</li>
+                    <li>Pick up to three syrups. Classic combos:
+                        <ul>
+                            <li>Rainbow: strawberry, pineapple, blue raspberry</li>
+                            <li>Tiger's blood: strawberry, coconut</li>
+                            <li>Lilikoʻi with li hing mui</li>
+                        </ul>
+                    </li>
+                    <li>Add toppings:
+                        <ul>
+                            <li>Vanilla ice cream on the bottom</li>
+                            <li>Azuki beans or mochi balls</li>
+                            <li>A "snow cap" of condensed milk</li>
+                        </ul>
+                    </li>
+                    <li>Eat it fast. It is melting.</li>
+                </ol>
+            </div>
+
+            <div class="card" id="video">
+                <h2>Watch: the story of Hawaiian shave ice</h2>
+                <iframe class="frame video" src="https://www.youtube.com/embed/hOzfQAWf-F0" title="The Legacy of Hawaiian Shave Ice" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div class="card" id="tourism">
+                <h2>Hawaiʻi tourism, 2016–2018 (interactive)</h2>
+                <p>A live Tableau Public dashboard by Renee Wahle. Hover and click to explore.</p>
+                <iframe class="frame tableau" src="https://public.tableau.com/views/HawaiiiTourism2016-2018/Dashboard-HI?:showVizHome=no&:embed=true&:toolbar=yes" title="Hawaii Tourism 2016-2018 Tableau dashboard"></iframe>
+            </div>
+
+            <div class="card" id="app">
+                <div class="badge">Play</div>
+                <h2>My web app: Shave Ice Rush</h2>
+                <p>A shave ice stand game I built with AI. Customers walk up with orders; build the right cone before they lose patience.</p>
+                <a class="app-link" href="shave-ice-rush.html">Play Shave Ice Rush</a>
+            </div>
+
+            <p><a href="#page">Back to top</a></p>
+        </div>
+
+        <div id="footer">
+            <p>Built from a blank HTML file by Evan Foster for IS 201. <a href="../index.html">Back to my main site</a></p>
+        </div>
+    </div>
+</body>
+</html>

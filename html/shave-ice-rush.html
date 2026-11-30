@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shave Ice Rush</title>
+<style>
+  :root { --sea:#0b6e7f; --sand:#fdf6ec; --ink:#1f2933; --pink:#ef476f; --sun:#ffd166; --blue:#118ab2; --mint:#06d6a0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Trebuchet MS", Arial, sans-serif; background: linear-gradient(#bfe9f0, var(--sand) 55%); color: var(--ink); min-height: 100vh; }
+  header { background: var(--sea); color:#fff; padding: 10px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header a { color:#fff; margin-left:16px; font-weight:bold; }
+  h1 { margin:0; font-size: 22px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 18px; }
+  .hud { display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 14px; }
+  .hud div { background:#fff; border-radius:12px; padding:8px 14px; box-shadow: 0 2px 0 rgba(0,0,0,.08); font-weight:bold; }
+  .stage { display:grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  .panel { background:#fff; border-radius: 16px; padding: 16px; box-shadow: 0 3px 0 rgba(0,0,0,.08); }
+  .queue { display:flex; flex-direction:column; gap:10px; min-height: 280px; }
+  .cust { border:2px solid #eee; border-radius:12px; padding:10px 12px; cursor:pointer; position:relative; transition: transform .1s; }
+  .cust:hover { transform: translateX(3px); }
+  .cust.sel { border-color: var(--sea); background:#eef9fb; }
+  .cust .name { font-weight:bold; }
+  .cust .say { font-style: italic; color:#555; font-size: 14px; }
+  .cust .order { font-size: 14px; margin-top: 4px; }
+  .bar { height: 6px; border-radius: 3px; background:#eee; margin-top:6px; overflow:hidden; }
+  .bar i { display:block; height:100%; background: var(--mint); transition: width .2s linear; }
+  .cone-area { display:flex; flex-direction:column; align-items:center; }
+  .cone { position:relative; width: 180px; height: 230px; margin: 6px 0 10px; }
+  .dome { position:absolute; left: 15px; top: 10px; width:150px; height:120px; border-radius: 75px 75px 10px 10px; background:#fff; border:2px solid #e3e3e3; overflow:hidden; display:flex; }
+  .dome span { flex:1; }
+  .dome.small { transform: scale(.75); transform-origin: bottom center; }
+  .dome.large { transform: scale(1.12); transform-origin: bottom center; }
+  .snowcap { position:absolute; left:30px; right:30px; top:14px; height:16px; border-radius:8px; background:#fffaf0; border:2px dashed #e8dcc0; display:none; }
+  .cup { position:absolute; left: 25px; top: 128px; width: 0; height: 0; border-left: 65px solid transparent; border-right: 65px solid transparent; border-top: 100px solid #f4e4c1; }
+  .extras { font-size: 13px; color:#555; min-height: 18px; text-align:center; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin: 6px 0; }
+  button { font: inherit; border:0; border-radius: 10px; padding: 8px 12px; cursor:pointer; font-weight:bold; background:#eef2f5; color: var(--ink); }
+  button:hover { filter: brightness(.95); }
+  button.on { outline: 3px solid var(--sea); }
+  button.go { background: var(--sea); color:#fff; padding: 10px 18px; }
+  button.trash { background:#fde2e7; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color:#777; margin-top: 8px; }
+  #toast { min-height: 24px; font-weight:bold; text-align:center; margin-top: 8px; }
+  .overlay { position: fixed; inset:0; background: rgba(11,110,127,.88); display:flex; align-items:center; justify-content:center; padding: 20px; z-index: 5; }
+  .overlay .box { background:#fff; border-radius:18px; padding: 26px; max-width: 520px; text-align:center; }
+  .overlay h2 { color: var(--sea); margin-top:0; }
+  .hidden { display:none; }
+  kbd { background:#eee; border-radius:4px; padding:1px 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍧 Shave Ice Rush</h1>
+  <nav><a href="scratch.html">Back to Island Eats</a><a href="../index.html">Home</a></nav>
+</header>
+
+<div class="wrap">
+  <div class="hud">
+    <div>Day <span id="day">1</span></div>
+    <div>Time <span id="time">60</span>s</div>
+    <div>Cash $<span id="cash">0.00</span></div>
+    <div>Served <span id="served">0</span></div>
+    <div>Best day $<span id="best">0.00</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="panel">
+      <strong>Line at the window</strong> <span style="color:#777;font-size:14px">(click a customer to serve them)</span>
+      <div class="queue" id="queue"></div>
+    </div>
+
+    <div class="panel cone-area">
+      <strong>Your cone</strong>
+      <div class="cone">
+        <div class="dome" id="dome"></div>
+        <div class="snowcap" id="snowcap"></div>
+        <div class="cup"></div>
+      </div>
+      <div class="extras" id="extras"></div>
+
+      <div class="label">Size</div>
+      <div class="btns" id="sizes"></div>
+      <div class="label">Syrups (up to 3, in order)</div>
+      <div class="btns" id="syrups"></div>
+      <div class="label">Toppings</div>
+      <div class="btns" id="tops"></div>
+      <div class="btns">
+        <button class="trash" id="trash">Start over</button>
+        <button class="go" id="serve">Serve it!</button>
+      </div>
+      <div id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="box" id="box">
+    <h2>Shave Ice Rush</h2>
+    <p>You run a shave ice stand on the North Shore. Customers line up with orders. Pick a customer, build the exact cone (size, syrups in order, toppings), and serve it before their patience runs out.</p>
+    <p>Exact orders pay full price plus a tip. Faster service, bigger tip. Each day gets busier.</p>
+    <p style="font-size:14px;color:#666">Keys: <kbd>1</kbd>–<kbd>3</kbd> size · <kbd>Q</kbd>–<kbd>U</kbd> syrups · <kbd>A</kbd>–<kbd>D</kbd> toppings · <kbd>Enter</kbd> serve · <kbd>Backspace</kbd> start over</p>
+    <button class="go" id="start">Open the stand</button>
+  </div>
+</div>
+
+<script>
+// ---------- Menu ----------
+const SIZES = [
+  { id: "small",  label: "Small",  price: 4.0 },
+  { id: "medium", label: "Medium", price: 5.5 },
+  { id: "large",  label: "Large",  price: 7.0 },
+];
+const SYRUPS = [
+  { id: "strawberry", label: "Strawberry", color: "#ef476f" },
+  { id: "pineapple",  label: "Pineapple",  color: "#ffd166" },
+  { id: "blue",       label: "Blue rasp",  color: "#118ab2" },
+  { id: "coconut",    label: "Coconut",    color: "#f5f1e6" },
+  { id: "lilikoi",    label: "Lilikoʻi",   color: "#f8961e" },
+  { id: "lihing",     label: "Li hing",    color: "#d62f7a" },
+  { id: "melon",      label: "Melon",      color: "#80ed99" },
+];
+const TOPS = [
+  { id: "icecream", label: "Ice cream bottom", price: 1.0 },
+  { id: "azuki",    label: "Azuki beans",      price: 0.75 },
+  { id: "mochi",    label: "Mochi balls",      price: 0.75 },
+  { id: "snowcap",  label: "Snow cap",         price: 0.5 },
+];
+const SYRUP_KEYS = "qwertyu", TOP_KEYS = "asdf";
+
+const NAMES = ["Auntie Leilani", "Uncle Kimo", "Keoni", "Malia", "Tourist Brad", "Surfer Kai", "Tutu", "Noelani", "Coach Ikaika", "Kid with sandy feet", "BYU–Hawaii student", "Pua"];
+const SAYS = [
+  "Howzit! Can I get…", "Shoots, I'll take…", "Ho, so hot today. Gimme…", "Same as always, brah:",
+  "My kids like this one:", "I saw this on TikTok:", "Eh, rainbow kine but…", "Fast please, my bus coming:",
+];
+const HAPPY = ["Mahalo!", "Ono, brah!", "Chee, perfect!", "Broke da mouth!", "Shoots, mahalo!"];
+const SAD   = ["Ehh… not what I said.", "Brah, wrong one.", "Auwe…", "I said no beans!"];
+
+// ---------- State ----------
+let state, timerId, spawnId;
+const $ = id => document.getElementById(id);
+const best = () => parseFloat(localStorage.getItem("sir-best") || "0");
+
+function fresh(day = 1, cash = 0, served = 0) {
+  return { day, time: 60, cash, served, queue: [], nextId: 1, selected: null, build: { size: null, syrups: [], tops: [] }, running: false };
+}
+
+// ---------- Orders ----------
+function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function makeOrder(day) {
+  const nSyr = Math.min(3, 1 + Math.floor(Math.random() * (day >= 2 ? 3 : 2)));
+  const pool = [...SYRUPS]; const syrups = [];
+  for (let i = 0; i < nSyr; i++) syrups.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].id);
+  const tops = TOPS.filter(() => Math.random() < (day >= 3 ? 0.35 : 0.2)).map(t => t.id);
+  return { size: rand(SIZES).id, syrups, tops };
+}
+function orderText(o) {
+  const s = SIZES.find(x => x.id === o.size).label;
+  const sy = o.syrups.map(id => SYRUPS.find(x => x.id === id).label).join(" → ");
+  const tp = o.tops.length ? " + " + o.tops.map(id => TOPS.find(x => x.id === id).label).join(", ") : "";
+  return `<b>${s}</b>: ${sy}${tp}`;
+}
+function orderPrice(o) {
+  return SIZES.find(x => x.id === o.size).price + o.tops.reduce((a, id) => a + TOPS.find(x => x.id === id).price, 0);
+}
+
+function spawn() {
+  if (!state.running || state.queue.length >= 4) return;
+  const patience = Math.max(14, 32 - state.day * 3);
+  state.queue.push({ id: state.nextId++, name: rand(NAMES), say: rand(SAYS), order: makeOrder(state.day), patience, left: patience });
+  if (state.selected === null) state.selected = state.queue[0].id;
+  render();
+}
+
+// ---------- Building ----------
+function pickSize(id) { state.build.size = id; beep(520); render(); }
+function addSyrup(id) {
+  const s = state.build.syrups;
+  if (s.includes(id)) state.build.syrups = s.filter(x => x !== id);
+  else if (s.length < 3) s.push(id);
+  else toast("Max 3 syrups!", "#c2410c");
+  beep(620); render();
+}
+function toggleTop(id) {
+  const t = state.build.tops;
+  state.build.tops = t.includes(id) ? t.filter(x => x !== id) : [...t, id];
+  beep(700); render();
+}
+function clearBuild() { state.build = { size: null, syrups: [], tops: [] }; render(); }
+
+function serve() {
+  const c = state.queue.find(q => q.id === state.selected);
+  if (!c) return toast("Pick a customer first.", "#c2410c");
+  const b = state.build, o = c.order;
+  if (!b.size) return toast("Pick a size first.", "#c2410c");
+  const exact = b.size === o.size && b.syrups.join() === o.syrups.join() &&
+                [...b.tops].sort().join() === [...o.tops].sort().join();
+  const sameSet = b.syrups.length === o.syrups.length && b.syrups.every(x => o.syrups.includes(x));
+  let earned = 0, msg;
+  if (exact) {
+    const tip = orderPrice(o) * 0.35 * (c.left / c.patience);
+    earned = orderPrice(o) + tip;
+    msg = `${rand(HAPPY)} +$${earned.toFixed(2)} (tip $${tip.toFixed(2)})`;
+    beep(880, .12); setTimeout(() => beep(1175, .12), 120);
+  } else if (b.size === o.size && sameSet) {
+    earned = orderPrice(o) * 0.5;
+    msg = `"Syrups in the wrong order, but ok." +$${earned.toFixed(2)}`;
+    beep(440);
+  } else {
+    msg = `${rand(SAD)} No pay.`;
+    beep(200, .25);
+  }
+  state.cash += earned; state.served += exact ? 1 : 0;
+  state.queue = state.queue.filter(q => q.id !== c.id);
+  state.selected = state.queue[0]?.id ?? null;
+  clearBuild();
+  toast(msg, exact ? "#0b6e7f" : "#c2410c");
+}
+
+// ---------- Clock ----------
+function tick() {
+  state.time--;
+  state.queue.forEach(q => q.left--);
+  const gone = state.queue.filter(q => q.left <= 0);
+  if (gone.length) { toast(`${gone[0].name} gave up and left.`, "#c2410c"); beep(180, .2); }
+  state.queue = state.queue.filter(q => q.left > 0);
+  if (!state.queue.find(q => q.id === state.selected)) state.selected = state.queue[0]?.id ?? null;
+  if (state.time <= 0) return endDay();
+  render();
+}
+
+function startDay() {
+  state.running = true; state.time = 60; state.queue = [];
+  $("overlay").classList.add("hidden");
+  spawn();
+  clearInterval(timerId); clearInterval(spawnId);
+  timerId = setInterval(tick, 1000);
+  spawnId = setInterval(spawn, Math.max(2500, 6000 - state.day * 800));
+  render();
+}
+
+function endDay() {
+  state.running = false;
+  clearInterval(timerId); clearInterval(spawnId);
+  const newBest = state.cash > best();
+  if (newBest) localStorage.setItem("sir-best", state.cash.toFixed(2));
+  $("box").innerHTML = `
+    <h2>Day ${state.day} closed 🌅</h2>
+    <p>Cash in the jar: <b>$${state.cash.toFixed(2)}</b> · Perfect cones: <b>${state.served}</b></p>
+    <p>${newBest ? "New best! " : ""}Best ever: $${best().toFixed(2)}</p>
+    <p>Day ${state.day + 1} will be busier and customers less patient.</p>
+    <button class="go" id="next">Open day ${state.day + 1}</button>
+    <button id="restart">Start over at day 1</button>`;
+  $("overlay").classList.remove("hidden");
+  $("next").onclick = () => { state = fresh(state.day + 1, state.cash, state.served); startDay(); };
+  $("restart").onclick = () => { state = fresh(); startDay(); };
+}
+
+// ---------- Rendering ----------
+function render() {
+  $("day").textContent = state.day; $("time").textContent = state.time;
+  $("cash").textContent = state.cash.toFixed(2); $("served").textContent = state.served;
+  $("best").textContent = best().toFixed(2);
+
+  $("queue").innerHTML = state.queue.length ? state.queue.map(q => `
+    <div class="cust ${q.id === state.selected ? "sel" : ""}" data-id="${q.id}">
+      <div class="name">${q.name}</div>
+      <div class="say">"${q.say}"</div>
+      <div class="order">${orderText(q.order)}</div>
+      <div class="bar"><i style="width:${(q.left / q.patience) * 100}%;background:${q.left / q.patience < .33 ? "#ef476f" : "#06d6a0"}"></i></div>
+    </div>`).join("") : `<p style="color:#777">No one in line… yet.</p>`;
+  document.querySelectorAll(".cust").forEach(el => el.onclick = () => { state.selected = +el.dataset.id; render(); });
+
+  const b = state.build;
+  $("dome").className = "dome " + (b.size || "");
+  $("dome").innerHTML = b.syrups.length ? b.syrups.map(id => `<span style="background:${SYRUPS.find(x => x.id === id).color}"></span>`).join("") : "";
+  $("snowcap").style.display = b.tops.includes("snowcap") ? "block" : "none";
+  const ex = b.tops.filter(t => t !== "snowcap").map(id => TOPS.find(x => x.id === id).label);
+  $("extras").textContent = ex.length ? "with " + ex.join(", ") : "";
+
+  $("sizes").innerHTML = SIZES.map((s, i) => `<button class="${b.size === s.id ? "on" : ""}" data-s="${s.id}">${i + 1} · ${s.label}</button>`).join("");
+  $("syrups").innerHTML = SYRUPS.map((s, i) => `<button class="${b.syrups.includes(s.id) ? "on" : ""}" style="border-left:8px solid ${s.color}" data-y="${s.id}">${SYRUP_KEYS[i].toUpperCase()} · ${s.label}</button>`).join("");
+  $("tops").innerHTML = TOPS.map((t, i) => `<button class="${b.tops.includes(t.id) ? "on" : ""}" data-t="${t.id}">${TOP_KEYS[i].toUpperCase()} · ${t.label}</button>`).join("");
+  document.querySelectorAll("[data-s]").forEach(el => el.onclick = () => pickSize(el.dataset.s));
+  document.querySelectorAll("[data-y]").forEach(el => el.onclick = () => addSyrup(el.dataset.y));
+  document.querySelectorAll("[data-t]").forEach(el => el.onclick = () => toggleTop(el.dataset.t));
+}
+
+let toastId;
+function toast(msg, color) {
+  $("toast").textContent = msg; $("toast").style.color = color || "#0b6e7f";
+  clearTimeout(toastId); toastId = setTimeout(() => $("toast").textContent = "", 2600);
+}
+
+// ---------- Sound (tiny beeps, no files) ----------
+let ac;
+function beep(freq, dur = .07) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = freq; o.type = "triangle"; g.gain.value = .06;
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
+  } catch (e) { /* sound is optional */ }
+}
+
+// ---------- Keyboard ----------
+document.addEventListener("keydown", e => {
+  if (!state.running) return;
+  const k = e.key.toLowerCase();
+  if ("123".includes(k) && k.length === 1) pickSize(SIZES[+k - 1].id);
+  else if (SYRUP_KEYS.includes(k) && k.length === 1) addSyrup(SYRUPS[SYRUP_KEYS.indexOf(k)].id);
+  else if (TOP_KEYS.includes(k) && k.length === 1) toggleTop(TOPS[TOP_KEYS.indexOf(k)].id);
+  else if (k === "enter") serve();
+  else if (k === "backspace") { e.preventDefault(); clearBuild(); }
+});
+
+$("trash").onclick = clearBuild;
+$("serve").onclick = serve;
+$("start").onclick = startDay;
+state = fresh();
+render();
+</script>
+</body>
+</html>

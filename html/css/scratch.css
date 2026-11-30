@@ -1,0 +1,146 @@
+/* scratch.css: Evan's own stylesheet for the from-scratch page (no Bootstrap). */
+
+/* 1. Whole page: custom background color, font family, font color */
+body {
+    margin: 0;
+    background-color: #fdf6ec;
+    color: #2b2b2b;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+/* 2. Headings: own font family and color */
+h1, h2, h3 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #0b6e7f;
+}
+
+/* 3. Links */
+a {
+    color: #c2410c;
+    font-weight: bold;
+}
+a:hover {
+    color: #0b6e7f;
+}
+
+/* 4. Top bar div: fixed to the top of the window */
+#topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    padding: 0 24px;
+    background-color: #0b6e7f;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+#topbar a {
+    color: #ffffff;
+    margin-left: 18px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+#topbar .brand {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 5. Page div: centered with margin auto, pushed below the fixed bar */
+#page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px 40px;
+}
+
+/* 6. Sidebar div: floats left and sticks while scrolling */
+#sidebar {
+    position: sticky;
+    top: 76px;
+    float: left;
+    width: 210px;
+    padding: 16px;
+    background-color: #ffffff;
+    border: 2px solid #f4c27a;
+    border-radius: 12px;
+}
+#sidebar ul {
+    padding-left: 18px;
+    margin: 8px 0 0;
+}
+
+/* 7. Main content div: sits to the right of the sidebar */
+#content {
+    margin-left: 260px;
+}
+
+/* 8. Cards: blocks of content with a relative position so the badge can sit on them */
+.card {
+    position: relative;
+    background-color: #ffffff;
+    border: 1px solid #ead9bf;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+}
+
+/* 9. Badge div: absolutely positioned in the card's top-right corner */
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    background-color: #ef476f;
+    color: #ffffff;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+/* 10. Images side by side */
+.pics img {
+    margin: 0 16px 10px 0;
+    border-radius: 12px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 11. Video and Tableau frames scale to the card */
+.frame {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+}
+.video { aspect-ratio: 16 / 9; }
+.tableau { height: 720px; }
+
+/* 12. App call-out */
+.app-link {
+    display: inline-block;
+    background-color: #06d6a0;
+    color: #073b4c;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* 13. Footer */
+#footer {
+    clear: both;
+    text-align: center;
+    color: #6b6b6b;
+    font-size: 14px;
+    padding-top: 20px;
+}
+
+/* Small screens: sidebar stacks on top */
+@media (max-width: 760px) {
+    #sidebar { position: static; float: none; width: auto; margin-bottom: 20px; }
+    #content { margin-left: 0; }
+    #topbar a { margin-left: 10px; font-size: 14px; }
+    .tableau { height: 560px; }
+}

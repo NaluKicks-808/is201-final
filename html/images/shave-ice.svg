@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" width="300" height="320" role="img" aria-labelledby="t">
+  <title id="t">Rainbow shave ice in a paper cone</title>
+  <rect width="300" height="320" rx="24" fill="#e8f6f8"/>
+  <circle cx="245" cy="55" r="28" fill="#ffd166"/>
+  <!-- ice dome, three syrups -->
+  <path d="M60 170 C 60 70, 240 70, 240 170 Z" fill="#ffffff"/>
+  <path d="M60 170 C 60 105, 115 82, 130 80 L 125 170 Z" fill="#ef476f" opacity=".9"/>
+  <path d="M125 170 L 130 80 C 150 76, 172 78, 180 82 L 178 170 Z" fill="#ffd166" opacity=".95"/>
+  <path d="M178 170 L 180 82 C 215 95, 240 125, 240 170 Z" fill="#118ab2" opacity=".9"/>
+  <!-- snow cap drizzle -->
+  <path d="M85 112 q 20 -14 40 -4 q 20 10 40 -2 q 20 -10 38 4" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/>
+  <!-- cone -->
+  <path d="M70 170 L 230 170 L 165 300 L 135 300 Z" fill="#f4e4c1" stroke="#d9c49a" stroke-width="3"/>
+  <path d="M95 200 L 205 200 M 112 235 L 188 235 M 128 268 L 172 268" stroke="#d9c49a" stroke-width="3"/>
+  <!-- spoon straw -->
+  <rect x="185" y="60" width="8" height="70" rx="4" fill="#06d6a0" transform="rotate(20 189 95)"/>
+</svg>

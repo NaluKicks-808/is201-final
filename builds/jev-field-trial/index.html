@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A field trial of Jev · Evan Foster</title>
+<meta name="description" content="A fast judgment model tested on real decisions inside my second brain, with the pass mark written first and the failures left in.">
+<link rel="canonical" href="https://evannalu.com/bio/builds/jev-field-trial/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="A field trial of Jev · Evan Foster">
+<meta property="og:description" content="A fast judgment model tested on real decisions inside my second brain, with the pass mark written first and the failures left in.">
+<meta property="og:url" content="https://evannalu.com/bio/builds/jev-field-trial/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A field trial of Jev · Evan Foster">
+<meta name="twitter:description" content="A fast judgment model tested on real decisions inside my second brain, with the pass mark written first and the failures left in.">
+
+<!--
+  ONE OF NINE RELEASE PAGES, all built from the same template so they read as one
+  set. The parent page is ../../index.html, served at evannalu.com/bio.
+
+  THE REPOSITORY GOES UP FIRST. The button at the bottom points at
+  github.com/NaluKicks-808/jev-field-trial. That repository went public on 2026-09-20, before this
+  page shipped: the section that links here states as its own
+  rule that every item is a link you can open or a repository you can clone, and
+  a button onto a 404 breaks it.
+
+  THE COUNTING RULE FROM THE PARENT PAGE APPLIES HERE TOO. No sentence on this
+  page carries a precise count of anything, no user numbers, no testimonials and
+  no download figures. If you want to add one, it has to come from a script that
+  measures it, the way the census on the parent page does.
+
+  THE STEPS ARE WRITTEN FOR SOMEBODY WHO HAS NOT USED CLAUDE CODE. Keep them
+  that way: download, copy into place, open, run. Anything that needs a terminal
+  incantation belongs in the repository's README, not here.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ground:#050505;
+  --card:#0b0b0b;
+  --card-2:#0e0e0e;
+  --line:rgba(200,245,66,.35);
+  --line-soft:rgba(200,245,66,.16);
+  --glow:0 0 24px rgba(200,245,66,.12);
+  --lime:#c6f542;
+  --orange:#f5a742;
+  --ink:#f2f2f2;
+  --body:#a9a9a9;
+  --meta:#8f8f8f;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--body);
+  font-family:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(200,245,66,.055), transparent 62%),
+    radial-gradient(760px 460px at 92% 4%, rgba(245,167,66,.045), transparent 60%);
+  background-repeat:no-repeat;
+  overflow-x:hidden;
+}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+a{color:var(--lime);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus{outline:2px solid var(--lime);outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:#0b0b0b;padding:10px 14px;border-radius:10px;font-weight:600;z-index:20}
+.skip:focus{left:16px;top:16px}
+
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 40px}
+.back{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;margin-bottom:16px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:var(--glow);
+  padding:30px;
+  position:relative;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--lime);background:rgba(200,245,66,.05);font-weight:600;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(200,245,66,.9);flex:none}
+h1{font-size:clamp(26px,4vw,36px);margin:18px 0 10px;letter-spacing:-.03em}
+.slugline{font-size:12.5px;color:var(--meta);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.lede{font-size:16px;color:var(--ink);margin-top:18px;max-width:64ch}
+.rule{height:1px;background:var(--line-soft);border:0;margin:26px 0}
+h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:600}
+h2 + p, h2 + ol, h2 + ul{margin-top:12px}
+section + section{margin-top:26px}
+.body{max-width:68ch}
+.kit{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;max-width:68ch}
+.kit li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.kit svg{color:var(--lime);flex:none;margin-top:4px}
+.steps{margin:0;padding:0 0 0 2px;list-style:none;counter-reset:s;display:grid;gap:12px;max-width:68ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:13px;font-size:14.5px}
+.steps li::before{
+  content:counter(s);
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(200,245,66,.06);color:var(--lime);
+  font-size:12.5px;font-weight:700;
+}
+.limit{border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;background:var(--card-2);max-width:68ch;font-size:14.5px;margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line-soft)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;
+  border:1px solid var(--line);background:rgba(200,245,66,.07);color:var(--lime);
+}
+.btn:hover{background:rgba(200,245,66,.14);text-decoration:none}
+.btn-solid{background:linear-gradient(90deg,var(--lime),var(--orange));color:#080808;border-color:transparent}
+.btn-solid:hover{filter:brightness(1.08);text-decoration:none}
+.foot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;margin-top:20px;font-size:12.5px;color:var(--meta)}
+@media (max-width:520px){
+  .card{padding:20px}
+  .acts .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <a class="back" href="../../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H6"/><path d="M11 6l-6 6 6 6"/></svg> Evan Nalu Foster</a>
+
+  <main class="card" id="main">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>Open source</span>
+
+    <h1>A field trial of Jev</h1>
+    <p class="slugline">github.com/NaluKicks-808/jev-field-trial</p>
+
+    <p class="lede">Jev is TypeSafe's fast judgment model: you hand it a small piece of text and a menu of answers, and it hands back a probability for each one. I tested it on real decisions inside my second brain and my Claude Code history, wrote the pass mark down before every run, and published what failed beside what passed.</p>
+
+    <hr class="rule">
+
+    <section>
+      <h2>Why I built it</h2>
+      <p class="body">Every build I could find reported its own numbers, and nearly all of them were wins. I wanted to know which decisions in my own system the model could really make, and where it beats plain code, before I built anything on it. About half of what I tried failed, and two of my own written predictions were wrong. That turned out to be the useful part.</p>
+    </section>
+
+    <section>
+      <h2>Start here</h2>
+      <ol class="steps">
+        <li><span>Open the repository and read the results table in the README. It is the whole story on one screen.</span></li>
+        <li><span>Read PLAYBOOK.md, one page on how to ask the model well.</span></li>
+        <li><span>Download the repository as a ZIP, or clone it, and run the examples in dry-run mode. Nothing is sent and nothing is spent.</span></li>
+        <li><span>To test it on your own data, copy the plan template, write your pass mark first, then add your key and run.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What it does not do</h2>
+      <p class="limit">It does not include my data or my results files, only the method and the tools. The blind judging in my trial was done by a Claude session under written rules, not by an independent person, and the README says so.</p>
+    </section>
+
+    <div class="acts">
+      <a class="btn btn-solid" href="https://github.com/NaluKicks-808/jev-field-trial" rel="noopener">Open the repository <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="../../index.html#open-source">The other releases</a>
+    </div>
+  </main>
+
+  <p class="foot">
+    <span>© 2026 Evan Foster · hand-written HTML, no framework.</span>
+    <span><a href="../../index.html">evannalu.com/bio</a></span>
+  </p>
+</div>
+</body>
+</html>
