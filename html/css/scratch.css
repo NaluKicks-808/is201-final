@@ -52,6 +52,7 @@ a:hover {
 
 /* 5. Page div: centered with margin auto, pushed below the fixed bar */
 #page {
+    scroll-margin-top: 0;
     max-width: 1100px;
     margin: 0 auto;
     padding: 80px 20px 40px;
@@ -86,6 +87,7 @@ a:hover {
     border-radius: 14px;
     padding: 20px 24px;
     margin-bottom: 22px;
+    scroll-margin-top: 76px;
 }
 
 /* 9. Badge div: absolutely positioned in the card's top-right corner */
