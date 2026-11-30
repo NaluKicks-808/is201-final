@@ -6,10 +6,10 @@
 <title>Evan Foster · Systems-thinker</title>
 <meta name="description" content="Evan Foster builds things for real businesses and a second brain for himself, and everything on this page is a live link or a failure.">
 <link rel="canonical" href="https://evannalu.com/bio">
+<meta name="theme-color" content="#102A43">
 
 <!-- Open Graph and Twitter carry the same title, description and URL. No image
-     tag: there is no share card for this page yet, and pointing at one that does
-     not exist is worse than letting the platform fall back to text. -->
+     tag: there is no share card for this page yet. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evan Foster · Systems-thinker">
 <meta property="og:description" content="Evan Foster builds things for real businesses and a second brain for himself, and everything on this page is a live link or a failure.">
@@ -18,11 +18,7 @@
 <meta name="twitter:title" content="Evan Foster · Systems-thinker">
 <meta name="twitter:description" content="Evan Foster builds things for real businesses and a second brain for himself, and everything on this page is a live link or a failure.">
 
-<!-- Structured data holds only what is already visible on the page: the name,
-     the job title in the brand card, this URL, the email address in the contact
-     card, the GitHub and LinkedIn accounts linked twice below, and the
-     university. Nothing is asserted here that a reader cannot check by
-     scrolling. -->
+<!-- Structured data holds only what is visible on the page. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,1128 +39,602 @@
 </script>
 
 <!--
-  DECISIONS KEPT IN THE ARTIFACT (JD Davenport's habit, adopted here).
-  Every notable choice on this page is explained in a comment next to it.
+  DECISIONS KEPT IN THE ARTIFACT. Every notable choice is explained next to it.
 
-  WHERE THIS LIVES: evannalu.com/bio. The agency site owns the root domain, so
-  the personal page is a static file served underneath it rather than a second
-  domain to renew. The canonical tag above says so explicitly.
+  THE LOOK: a nautical chart of home. Deep reef navy (#102A43, the same navy as
+  the Island Eats page) frames the top and bottom of the page; the middle is
+  chart paper. The one decorative element is the depth-contour drawing in the
+  hero: Nalu, his middle name, is Hawaiian for wave. It is static on purpose.
+  Lilikoʻi yellow and strawberry red come from the same shave ice palette, used
+  only where they carry meaning: yellow marks the shoreline and keyboard focus
+  on navy, red marks the failures in "What broke".
+  Type: Bricolage Grotesque (condensed, heavy) for headings and figures, Karla
+  for reading, the same body face as the Island Eats page.
 
-  WHY ONE HAND-WRITTEN FILE: the page is a static portfolio with no data and no
-  state. A framework would add a build step, a node_modules folder and a deploy
-  pipeline to serve markup that never changes. Inline CSS and inline SVG mean
-  the whole site is one request plus the font.
+  WHY ONE HAND-WRITTEN FILE: a static portfolio with no data and no state. Inline
+  CSS and inline SVG mean the page is one request plus the fonts.
 
-  ONLY EXTERNAL REQUEST: Inter from fonts.googleapis.com. No icon library, no
-  CDN logos, no analytics. Every icon on this page is hand-drawn SVG, which is
-  also why no company logo is reproduced anywhere.
-
-  WHAT IS DELIBERATELY ABSENT: a contact form. A static page cannot submit one
-  without a third-party endpoint, and a form that silently fails is worse than
-  an email address. The contact card keeps the shape and drops the inputs.
+  NO CONTACT FORM: a static page cannot submit one without a third-party
+  endpoint, and a form that silently fails is worse than an email address.
 
   ONE COUNTING RULE, AND IT BINDS THE NEXT EDITOR TOO.
-  No sentence on this page carries a precise number. Every exact count lives in
-  the stat strip and the muted telemetry line beneath it, both of which are
-  GENERATED: a script in the brain (.ingest-tools/census.py) measures them once
-  a night, writes jarvis/census.json, and the small script at the bottom of this
-  file fetches that file and upgrades the baked figures in place.
-
-  So if you are editing prose here and want to write "over three hundred pages"
-  or "nearly a thousand tests", do not. Prose goes stale silently and nobody
-  finds out; a generated number goes stale visibly, next to the date it was
-  measured on. Numbers that cannot be measured by a script do not belong on this
-  page at all.
-
-  The baked values are a real snapshot, not placeholders. If the fetch fails,
-  is blocked, or returns a field this page does not recognise, the baked number
-  stays exactly where it is. The guard rules are written into that script.
+  No sentence on this page carries a precise live count. Every exact count lives
+  in the stat strip and the telemetry line beneath it, both GENERATED: a script
+  in the brain (.ingest-tools/census.py) measures them nightly, writes
+  jarvis/census.json, and the script at the bottom of this file fetches that
+  file and upgrades the baked figures in place. The baked values are a real
+  snapshot, not placeholders; if the fetch fails, they stay.
 -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
 <style>
-/* ---------------------------------------------------------------------------
-   TOKENS
-   Near-black ground, one lime accent shading to orange. Body grey is #a9a9a9,
-   which measures about 8.4:1 on the #0b0b0b card ground. The dimmest text used
-   anywhere is #8f8f8f (about 6:1). Nothing on this page sits under 4.5:1.
---------------------------------------------------------------------------- */
 :root{
-  --ground:#050505;
-  --card:#0b0b0b;
-  --card-2:#0e0e0e;
-  --line:rgba(200,245,66,.35);
-  --line-soft:rgba(200,245,66,.16);
-  --glow:0 0 24px rgba(200,245,66,.12);
-  --lime:#c6f542;
-  --orange:#f5a742;
-  --ink:#f2f2f2;
-  --body:#a9a9a9;
-  --meta:#8f8f8f;
-  --r:22px;
-  --gap:16px;
+  --navy:#102A43;      /* reef navy: hero, stats band, footer; heading ink on paper */
+  --navy-2:#1C3D5C;    /* rules and raised surfaces on navy */
+  --paper:#F4F7F9;     /* chart paper */
+  --white:#FFFFFF;
+  --line:#D3DDE5;      /* rules on paper */
+  --body:#334E68;      /* reading text on paper, 8.0:1 */
+  --muted:#52677C;     /* small meta on paper, 5.4:1 */
+  --lagoon:#0E6AA3;    /* links on paper, 5.4:1 */
+  --foam:#BFD8EA;      /* reading text on navy, 9.9:1 */
+  --sky:#8CC8F0;       /* links on navy, 8.1:1 */
+  --lilikoi:#F6B40E;   /* shoreline + focus on navy, 8.0:1 */
+  --strawberry:#C42B2E;/* failures, 5.2:1 on paper */
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --text:"Karla","Helvetica Neue",Arial,sans-serif;
+  --measure:68ch;
 }
-
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--ground);
-  color:var(--body);
-  font-family:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
-  font-size:15px;
-  line-height:1.6;
-  /* Two very soft radial washes keep the near-black from reading as flat #000. */
-  background-image:
-    radial-gradient(900px 520px at 12% -8%, rgba(200,245,66,.055), transparent 62%),
-    radial-gradient(760px 460px at 92% 4%, rgba(245,167,66,.045), transparent 60%);
-  background-repeat:no-repeat;
-  overflow-x:hidden; /* belt and braces: nothing may scroll sideways at 360px */
-}
-h1,h2,h3,h4{color:var(--ink);margin:0;font-weight:700;letter-spacing:-.01em;line-height:1.2}
-p{margin:0}
-a{color:var(--lime);text-decoration:none}
-a:hover{text-decoration:underline}
-
-/* Focus is visible everywhere and never removed. Two rules so browsers without
-   :focus-visible still show a ring. */
-:focus{outline:2px solid var(--lime);outline-offset:3px}
-:focus:not(:focus-visible){outline:none}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
-
-.skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:#0b0b0b;padding:10px 14px;border-radius:10px;font-weight:600;z-index:20}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);font:400 17px/1.65 var(--text)}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;font-variation-settings:"wdth" 80;line-height:1.08;letter-spacing:-.01em}
+p,ul,ol,dl,dd{margin:0}
+a{color:var(--lagoon);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px;border-radius:2px}
+.navy :focus-visible{outline-color:var(--lilikoi)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--lilikoi);color:var(--navy);padding:10px 14px;font-weight:700;z-index:10}
 .skip:focus{left:16px;top:16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 
-/* ---------------------------------------------------------------------------
-   BENTO GRID
-   Twelve columns at desktop so cards can be 3/4/5/7/8 wide without nesting
-   grids. One column under 900px, which is the collapse the brief asks for.
---------------------------------------------------------------------------- */
-.wrap{max-width:1320px;margin:0 auto;padding:20px 16px 40px}
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  box-shadow:var(--glow);
-  padding:24px;
-  min-width:0; /* lets grid children shrink instead of forcing a sideways scroll */
-  position:relative;
-}
-.c3{grid-column:span 3}
-.c4{grid-column:span 4}
-.c5{grid-column:span 5}
-.c6{grid-column:span 6}
-.c7{grid-column:span 7}
-.c8{grid-column:span 8}
-.c12{grid-column:span 12}
+/* ---------- navy bands ---------- */
+.navy{background:var(--navy);color:var(--foam)}
+.navy h1,.navy h2,.navy h3{color:#fff}
+.navy a{color:var(--sky)}
 
-/* Shared small parts ------------------------------------------------------ */
-.pill{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--line);border-radius:999px;
-  padding:6px 13px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--lime);background:rgba(200,245,66,.05);font-weight:600;
-}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(200,245,66,.9);flex:none}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;
-  border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;
-  border:1px solid var(--line);background:rgba(200,245,66,.07);color:var(--lime);
-  cursor:pointer;font-family:inherit;
-}
-.btn:hover{background:rgba(200,245,66,.14);text-decoration:none}
-.btn-solid{background:linear-gradient(90deg,var(--lime),var(--orange));color:#080808;border-color:transparent}
-.btn-solid:hover{filter:brightness(1.08);text-decoration:none}
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:600}
-.meta{color:var(--meta);font-size:12.5px}
-.sect-h{font-size:26px;letter-spacing:-.02em}
-.rule{height:1px;background:var(--line-soft);border:0;margin:18px 0}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.topnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:22px 0;border-bottom:1px solid var(--navy-2);position:relative;z-index:1}
+.topnav .who{font-family:var(--display);font-weight:700;color:#fff;text-decoration:none;font-size:18px;font-variation-settings:"wdth" 85}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.navlinks a{color:var(--foam);text-decoration:none;padding:4px 0}
+.navlinks a:hover{color:#fff;text-decoration:underline}
+.navlinks .em{color:var(--lilikoi);font-weight:700}
+.hero-body{position:relative;z-index:1;padding:clamp(56px,9vw,120px) 0 clamp(56px,8vw,96px);max-width:760px}
+.from{font-size:15px;color:var(--foam);margin-bottom:18px}
+.hero h1{font-size:clamp(56px,11vw,138px);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;line-height:.9;letter-spacing:-.025em}
+.hero-line{font-family:var(--display);font-variation-settings:"wdth" 80;font-size:clamp(24px,3.2vw,36px);line-height:1.15;color:#fff;font-weight:500;margin-top:26px;max-width:22ch}
+.role{margin-top:26px;color:var(--lilikoi);font-weight:700;font-size:16px}
+.bio{margin-top:10px;max-width:60ch;color:var(--foam)}
+.hero-sub{margin-top:14px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid currentColor;border-radius:4px}
+.navy .btn{color:#fff}
+.navy .btn-solid{background:var(--lilikoi);border-color:var(--lilikoi);color:var(--navy)}
+.navy .btn:hover{background:#fff;color:var(--navy);border-color:#fff}
+.chart{position:absolute;right:-180px;top:40px;width:min(980px,110vw);height:auto;fill:none;stroke:#5FA8D8;stroke-width:1.2;pointer-events:none}
+.chart .shore{stroke:var(--lilikoi);stroke-width:2;fill:var(--navy-2)}
+@media (max-width:820px){.chart{right:-320px;top:auto;bottom:-120px;opacity:.55}}
 
-/* The "EF" monogram badge. The reference puts a two-letter mark in the corner
-   of three cards; here it is Evan's initials in the same lime-to-orange fill. */
-.badge{
-  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
-  border:1px solid var(--line);background:rgba(200,245,66,.06);
-  font-size:11.5px;font-weight:800;letter-spacing:.06em;
-  background-image:none;color:var(--lime);
-}
-.badge-abs{position:absolute;right:18px;bottom:18px}
+/* ---------- paper sections ---------- */
+.sect{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px 48px;padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line)}
+.sect:first-child{border-top:0}
+.sect > header h2{font-size:clamp(30px,3.4vw,42px);font-weight:800}
+.sect > header p{margin-top:12px;font-size:15px;color:var(--muted);max-width:30ch}
+.lead{max-width:var(--measure);font-size:18px}
+@media (max-width:860px){.sect{grid-template-columns:1fr}.sect > header p{max-width:var(--measure)}}
 
-/* --------------------------------------------------------------------------
-   1. BRAND CARD
--------------------------------------------------------------------------- */
-.brand-name{
-  /* Sized to fit "Evan Nalu" on one line inside a three-column card, so the
-     gradient reads as one word-block rather than breaking mid-name. */
-  font-size:clamp(34px,3.5vw,49px);font-weight:800;letter-spacing:-.035em;line-height:1;
-  margin:18px 0 8px;
-  color:var(--lime); /* fallback if background-clip:text is unsupported */
-  background:linear-gradient(96deg,var(--lime) 8%,var(--orange) 92%);
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.role{font-style:italic;color:var(--ink);font-size:15.5px;margin-bottom:14px}
-.bio{font-size:14.5px}
-.stackrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-soft);border-radius:10px;padding:7px 11px;font-size:12px;color:var(--body)}
-.chip svg{color:var(--lime);flex:none}
+/* what I do */
+.does{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 32px}
+.does h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.does p{font-size:15.5px}
 
-/* --------------------------------------------------------------------------
-   2. HERO CARD
--------------------------------------------------------------------------- */
-.hero{display:flex;flex-direction:column}
-.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.topnav .who{color:var(--ink);font-weight:600;font-size:14px}
-.navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.navlinks a{color:var(--body);font-size:13.5px;font-weight:500}
-.navlinks a:hover{color:var(--lime)}
-.navlinks .btn{padding:8px 16px;font-size:13px}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:center;flex:1}
-/* Capped at 34px: the hero card is the widest of the three in row one, but its
-   text column is still about 320px, and anything larger broke the positioning
-   line across two lines. */
-.hero h1{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;margin-bottom:14px}
-.hero h1 .accent{color:var(--lime)}
-.hero p{font-size:15.5px;margin-bottom:20px;max-width:44ch}
-/* The art column holds the wave drawing on its own. A photo can join it later;
-   until there is one, nothing marks the space, because an empty dashed box is a
-   note to the builder printed on the visitor's screen. */
-.hero-art{position:relative;display:grid;gap:14px}
-
-/* --------------------------------------------------------------------------
-   3. PHONE CARD (real anchors, not a fake nav preview)
--------------------------------------------------------------------------- */
-.phone{
-  border:1px solid transparent;border-radius:var(--r);
-  /* The one orange-gradient border on the page, matching the reference's
-     single accent card. Painted with two backgrounds so the border can be a
-     gradient without a wrapper element. */
-  background:
-    linear-gradient(var(--card),var(--card)) padding-box,
-    linear-gradient(150deg,var(--orange),var(--lime)) border-box;
-  box-shadow:0 0 26px rgba(245,167,66,.13);
-}
-.phone-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.phone-head span{color:var(--ink);font-weight:600;font-size:13.5px}
-.burger{display:grid;gap:4px}
-.burger i{display:block;width:17px;height:1.5px;background:var(--lime);border-radius:2px}
-.navrow{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border:1px solid var(--line-soft);border-radius:14px;padding:13px 15px;margin-bottom:9px;
-  color:var(--ink);font-size:14px;font-weight:500;background:var(--card-2);
-}
-.navrow:hover{border-color:var(--line);background:rgba(200,245,66,.05);text-decoration:none}
-.navrow svg{color:var(--lime);flex:none}
-.phone-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
-
-/* --------------------------------------------------------------------------
-   4. WHAT I DO (five columns, thin vertical dividers)
--------------------------------------------------------------------------- */
-.five{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.five > div{padding:0 22px;border-left:1px solid var(--line-soft)}
-.five > div:first-child{border-left:0;padding-left:0}
-.five > div:last-child{padding-right:0}
-.five h3{font-size:15.5px;margin:14px 0 8px}
-.five p{font-size:13.5px}
-.icon{color:var(--lime)}
-
-/* --------------------------------------------------------------------------
-   5. FEATURED BUILDS CAROUSEL
-   Without JavaScript every build renders stacked and the controls stay hidden,
-   so nothing is unreachable and no control lies about what it does.
--------------------------------------------------------------------------- */
-.build{
-  display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start;
-  padding-top:20px;border-top:1px solid var(--line-soft);margin-top:20px;
-}
-.build:first-of-type{border-top:0;margin-top:0;padding-top:0}
-/* Screenshot mock: a drawn browser chrome, not a real screenshot, because no
-   screenshot of these apps was supplied and inventing one would be a fake. */
-.shot{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--card-2)}
-.shot-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line-soft)}
-.shot-bar i{width:8px;height:8px;border-radius:50%;background:rgba(200,245,66,.35);display:block}
-.shot-body{padding:16px;display:grid;gap:9px}
-.shot-body b{display:block;height:9px;border-radius:4px;background:linear-gradient(90deg,rgba(200,245,66,.5),rgba(245,167,66,.22));width:62%}
-.shot-body i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.09)}
-.shot-url{padding:10px 12px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--meta);overflow-wrap:anywhere}
-.build h3{font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
-.checks{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px}
-.checks li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
-.checks svg{color:var(--lime);flex:none;margin-top:3px}
-.carousel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.controls{display:none;align-items:center;gap:12px} /* revealed only when JS runs */
-.has-js .controls{display:flex}
-.has-js .build:not(.is-active){display:none}
-.counter{font-size:13px;color:var(--meta);font-variant-numeric:tabular-nums}
-.rnd{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid var(--line);background:rgba(200,245,66,.06);color:var(--lime);cursor:pointer;
-}
-.rnd:hover{background:rgba(200,245,66,.15)}
-.also{font-size:13.5px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft)}
-
-/* --------------------------------------------------------------------------
-   6. STAT STRIP
-   The only place on this page where an exact number appears. Everything here
-   was counted by a script on the date in the caption, not typed from memory.
--------------------------------------------------------------------------- */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0 14px}
-.stat{border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;background:var(--card-2)}
-.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--lime);line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--meta)}
-
-/* The telemetry line. Caption grey, caption size, no card and no border. It is
-   a footnote under the strip, not a fifth statistic. It wraps on a narrow screen
-   rather than scrolling, and the separators are middots so a wrapped line does
-   not read as a list of headings. */
-.census{color:var(--meta);font-size:12.5px;line-height:1.7;margin:9px 0 0}
-.census b{font-weight:600;color:var(--meta);font-variant-numeric:tabular-nums}
-/* The sparkline sits on its own line under the sentence, at a fifth of the
-   opacity of anything else lime on this page. It is a texture, not a chart:
-   no axis, no label, no hover, nothing to read off it. */
-.spark{display:block;margin:8px 0 0;max-width:100%;height:28px;overflow:visible}
-
-/* --------------------------------------------------------------------------
-   7. TEARDOWN
--------------------------------------------------------------------------- */
-.tears{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-.tear{border:1px solid var(--line-soft);border-radius:16px;padding:20px;background:var(--card-2)}
-.tear h3{font-size:16.5px;margin:10px 0 12px;line-height:1.35}
-.tear dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600;margin-top:13px}
-.tear dd{margin:5px 0 0;font-size:13.5px}
-.tear dl{margin:0}
-.tear .num{font-size:12px;color:var(--meta);font-weight:600;letter-spacing:.1em}
-.closer{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--ink);font-size:15.5px}
-
-/* --------------------------------------------------------------------------
-   7b. THE FLAGSHIP ARC
-   Three panels reading left to right as one story: the private system, the
-   part of it that was cut loose as open source, and the same idea built for a
-   company. Same panel treatment as the teardown so the two read as siblings.
--------------------------------------------------------------------------- */
-.arc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-.arc article{border:1px solid var(--line-soft);border-radius:16px;padding:20px;background:var(--card-2);display:flex;flex-direction:column}
-.arc .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
-.arc h3{font-size:17.5px;margin:10px 0 10px;line-height:1.35}
-.arc p{font-size:13.5px}
+/* flagship arc: a real sequence, so it is numbered */
+.arc{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:arc}
+.arc > li{counter-increment:arc;padding:0 28px 0 0;position:relative}
+.arc > li + li{padding-left:28px;border-left:1px solid var(--line)}
+.arc .step{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.arc .step::before{content:counter(arc);font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--navy);font-variation-settings:"wdth" 75}
+.arc h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.arc p{font-size:15.5px}
 .arc p + p{margin-top:10px}
-.arc-foot{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px}
-.arc-foot .btn{padding:9px 16px;font-size:13px}
-.tag{
-  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-soft);
-  border-radius:999px;padding:5px 11px;font-size:11px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--meta);font-weight:600;
-}
+.arc .foot{margin-top:16px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.tag{font-weight:700;color:var(--navy)}
+@media (max-width:860px){.arc{grid-template-columns:1fr;gap:32px}.arc > li,.arc > li + li{padding:0;border:0}}
 
-/* --------------------------------------------------------------------------
-   7c. OPEN SOURCE RELEASES
-   Nine cards, each one the front door of a page in builds/. The whole card is
-   the link, so the target is a big one on a phone.
--------------------------------------------------------------------------- */
-.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.relcard{
-  border:1px solid var(--line-soft);border-radius:16px;padding:18px;background:var(--card-2);
-  display:flex;flex-direction:column;color:var(--body);
-}
-.relcard:hover{border-color:var(--line);background:rgba(200,245,66,.05);text-decoration:none}
-.relcard h3{font-size:15.5px;margin-bottom:9px;letter-spacing:-.01em}
-.relcard p{font-size:13.5px}
-.relcard .more{margin-top:auto;padding-top:14px;color:var(--lime);font-size:12.5px;font-weight:600}
-.slug{font-size:11.5px;color:var(--meta);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+/* live builds */
+.builds{list-style:none;padding:0}
+.builds > li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.builds > li:first-child{border-top:0;padding-top:0}
+.builds h3{font-size:26px;font-weight:700}
+.builds .url{display:inline-block;margin-top:6px;font-size:15px;font-weight:700}
+.checks{list-style:none;padding:0;margin-top:12px;display:grid;gap:4px;font-size:15.5px}
+.checks li{padding-left:22px;position:relative}
+.checks li::before{content:"";position:absolute;left:2px;top:.68em;width:10px;height:2px;background:var(--lagoon)}
+.also{margin-top:28px;font-size:15.5px;max-width:var(--measure)}
+@media (max-width:700px){.builds > li{grid-template-columns:1fr}}
 
-/* --------------------------------------------------------------------------
-   8. TECH STACK TILES (4 across, 3 down)
--------------------------------------------------------------------------- */
-/* The stack card sits beside the taller road card. Making the tile grid a
-   flex child with equal rows fills that height instead of leaving a hole. */
-.stackcard{display:flex;flex-direction:column}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:10px;margin-top:18px;flex:1}
-.tile{
-  border:1px solid var(--line-soft);border-radius:13px;background:var(--card-2);
-  padding:13px 8px;display:grid;justify-items:center;gap:7px;text-align:center;
-  font-size:11.5px;color:var(--body);
-}
-.tile svg{color:var(--lime)}
-@media (max-width:900px){.tiles{grid-auto-rows:auto}}
+/* the brain: a navy band inside the page */
+.brain{padding:clamp(56px,7vw,88px) 0}
+.brain .sect{border:0;padding:0}
+.brain header p{color:var(--foam)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--navy-2)}
+.stat{padding:22px 20px 0 0}
+.stat + .stat{padding-left:20px;border-left:1px solid var(--navy-2)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(40px,5vw,64px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+#c-since{font-size:clamp(30px,3.4vw,44px);white-space:nowrap}
+.stat span{display:block;margin-top:8px;font-size:15px}
+.census{list-style:none;padding:0;margin-top:32px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px}
+.census b{color:#fff}
+.snap{margin-top:14px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.spark{display:block;width:220px;height:28px}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--navy-2);margin-top:22px}}
 
-/* --------------------------------------------------------------------------
-   9. THE ROAD
--------------------------------------------------------------------------- */
-.road{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
-.road li{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line-soft)}
-.road li:first-child{border-top:0;padding-top:0}
-.road .yr{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--lime);padding-top:2px}
-.road .what{font-size:14px}
+/* open source */
+.rel{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 32px}
+.rel a{display:block;height:100%;padding:22px 0 24px;border-top:2px solid var(--navy);color:var(--body);text-decoration:none}
+.rel h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.rel p{font-size:15px}
+.rel .slug{display:block;margin-top:12px;font-size:14px;color:var(--lagoon);font-weight:700}
+.rel a:hover h3,.rel a:focus-visible h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
-/* --------------------------------------------------------------------------
-   10. CONNECT + 11. FOOTER CTA
--------------------------------------------------------------------------- */
-.links{display:grid;gap:10px;margin-top:20px}
-.linkrow{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;background:var(--card-2);
-  color:var(--ink);font-size:14px;
-}
-.linkrow:hover{border-color:var(--line);background:rgba(200,245,66,.05);text-decoration:none}
-.linkrow .l{display:flex;align-items:center;gap:12px;min-width:0}
-.linkrow .l svg{color:var(--lime);flex:none}
-.linkrow .v{color:var(--meta);font-size:12.5px;overflow-wrap:anywhere}
-.cta{display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
-/* The footer repeats the three doors from the contact card, because the bottom
-   of the page is where a reader decides whether to follow one. */
-.footlinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:13.5px;font-weight:600}
-.cta h2{font-size:clamp(24px,2.6vw,33px);letter-spacing:-.03em;line-height:1.18}
-.cta h2 em{font-style:normal;color:var(--lime)}
-.cta-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:24px}
+/* what broke */
+.tears{display:grid;gap:40px;margin-top:36px}
+.tear{border-left:4px solid var(--strawberry);padding-left:24px}
+.tear h3{font-size:clamp(22px,2.4vw,28px);font-weight:700;max-width:32ch}
+.tear dl{margin-top:16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 24px;max-width:860px}
+.tear dt{font-weight:700;color:var(--strawberry);font-size:15px;padding-top:2px}
+.tear dd{font-size:15.5px}
+.closer{margin-top:40px;font-family:var(--display);font-variation-settings:"wdth" 80;font-size:clamp(22px,2.6vw,30px);font-weight:600;color:var(--navy);max-width:34ch;line-height:1.2}
+@media (max-width:640px){.tear dl{grid-template-columns:1fr;gap:2px}.tear dd{margin-bottom:10px}}
 
-/* --------------------------------------------------------------------------
-   RESPONSIVE
-   1100px: the five-column row becomes three then two. 900px: full collapse to
-   one column, which is the breakpoint the brief specifies. 700px: the phone
-   card is removed. 360px: padding tightens so nothing overflows.
--------------------------------------------------------------------------- */
-@media (max-width:1100px){
-  .five{grid-template-columns:repeat(3,1fr);gap:20px 0}
-  .five > div:nth-child(3n+1){border-left:0;padding-left:0}
-  .tears{grid-template-columns:1fr}
-  .arc{grid-template-columns:1fr}
-  .rel{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:900px){
-  .bento{grid-template-columns:1fr}
-  .c3,.c4,.c5,.c6,.c7,.c8,.c12{grid-column:1 / -1}
-  .hero-grid{grid-template-columns:1fr}
-  .build{grid-template-columns:1fr}
-  .five{grid-template-columns:repeat(2,1fr)}
-  .five > div{border-left:0;padding-left:0;padding-right:0}
-}
-@media (max-width:700px){
-  /* The phone card is a decorative echo of its own content: the same anchors
-     live in the top nav and in the page. Hidden, nothing is lost. */
-  .phone{display:none}
-  .five{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  .tiles{grid-template-columns:repeat(3,1fr)}
-  .rel{grid-template-columns:1fr}
-}
-@media (max-width:420px){
-  .wrap{padding:14px 12px 30px}
-  .card{padding:18px}
-  .road li{grid-template-columns:1fr;gap:4px}
-  .linkrow{flex-direction:column;align-items:flex-start;gap:6px}
-  .tiles{grid-template-columns:repeat(2,1fr)}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* stack + road */
+.stack{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stack li{border:1px solid var(--line);background:var(--white);padding:5px 12px;border-radius:4px;font-size:15px;color:var(--navy);font-weight:500}
+.road{list-style:none;padding:0;margin-top:44px;position:relative}
+.road li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}
+.road .yr{font-family:var(--display);font-weight:700;color:var(--navy);font-variation-settings:"wdth" 80;font-size:18px}
+.road .what{max-width:var(--measure);font-size:16px}
+@media (max-width:560px){.road li{grid-template-columns:1fr}}
+
+/* contact footer */
+.contact{padding:clamp(64px,8vw,104px) 0 36px}
+.contact h2{font-size:clamp(40px,6vw,76px);font-weight:800;font-variation-settings:"wdth" 75;line-height:.95;max-width:14ch}
+.contact .intro{margin-top:20px;max-width:56ch}
+.links{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--navy-2)}
+.links a{display:block;padding:18px 18px 18px 0;text-decoration:none;color:#fff}
+.links li + li a{padding-left:18px;border-left:1px solid var(--navy-2)}
+.links span{display:block;font-size:14px;color:var(--foam)}
+.links strong{display:block;font-family:var(--display);font-variation-settings:"wdth" 85;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.links a:hover strong{text-decoration:underline}
+.base{margin-top:56px;padding-top:20px;border-top:1px solid var(--navy-2);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+@media (max-width:700px){.links{grid-template-columns:1fr}.links li + li a{padding-left:0;border-left:0;border-top:1px solid var(--navy-2)}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
+
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<header class="navy hero">
+  <svg class="chart" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+    <path d="M357 260C357 263 356 266 354 268C353 271 351 273 349 276C347 278 345 281 342 283C340 285 336 287 333 288C329 289 325 289 321 289C317 290 313 289 310 289C306 290 304 291 300 291C296 292 292 294 289 293C285 293 281 292 278 291C275 290 273 287 271 285C269 283 267 281 266 279C264 277 262 275 260 273C258 271 256 269 254 267C252 265 251 263 249 260C247 257 246 254 245 251C245 249 245 245 247 243C248 240 252 238 255 236C258 234 262 232 266 231C269 229 272 227 276 226C280 226 284 225 288 225C292 226 297 227 300 229C303 231 306 234 308 235C311 236 313 237 316 238C319 238 322 238 326 238C330 238 334 238 338 240C341 241 345 242 348 244C351 246 353 249 355 251C357 254 358 257 357 260Z" class="shore"/>
+    <path d="M390 260C390 264 387 269 384 273C381 277 378 281 375 285C372 288 369 292 365 295C361 298 356 301 350 303C344 304 337 304 331 304C325 304 320 304 315 304C310 305 305 307 300 309C295 310 288 312 282 312C277 312 271 310 266 308C262 305 259 301 256 298C253 295 250 291 247 289C244 286 241 283 237 280C234 278 231 275 228 271C224 268 221 264 218 260C216 256 213 251 212 246C212 242 213 237 216 233C219 228 225 225 230 222C235 219 242 217 247 215C253 213 258 210 264 209C270 208 276 207 282 208C288 209 295 212 300 215C305 217 308 222 312 223C316 225 319 226 324 226C329 226 335 224 342 225C348 225 355 225 361 227C367 229 372 232 377 235C381 238 385 242 387 246C390 251 391 256 390 260Z" stroke-opacity="0.56"/>
+    <path d="M426 260C425 266 420 272 416 278C412 284 408 289 403 294C399 299 395 304 389 308C383 312 375 316 368 318C360 319 350 319 342 319C334 320 327 319 320 321C313 322 307 326 300 328C293 330 283 333 276 333C268 332 260 329 254 326C248 322 244 316 240 312C235 307 232 303 227 300C223 296 217 293 212 289C207 285 201 281 196 276C192 271 186 266 183 260C179 254 175 247 175 241C175 234 178 227 182 221C187 216 196 212 204 208C212 204 220 201 228 198C236 196 243 192 251 191C259 189 268 189 277 190C285 192 293 198 300 201C307 205 311 210 316 212C322 214 327 213 334 212C341 212 351 209 360 209C369 209 380 210 388 212C396 215 404 219 410 224C416 229 422 235 424 241C427 247 427 254 426 260Z" stroke-opacity="0.51"/>
+    <path d="M464 260C462 268 455 276 450 283C444 290 439 297 433 303C427 310 422 317 414 322C406 327 396 331 386 333C375 335 363 333 353 334C343 335 335 335 326 338C317 340 310 347 300 350C290 353 278 357 268 356C258 355 248 349 240 344C233 339 228 332 223 326C217 321 212 316 205 312C198 307 190 303 183 298C175 293 168 288 161 282C154 275 146 268 142 260C137 252 132 242 133 234C134 226 139 216 146 210C153 203 166 198 177 193C187 188 198 185 208 182C218 178 227 173 238 172C248 171 261 171 271 174C281 176 292 184 300 188C308 193 313 198 320 200C328 201 335 198 345 196C356 195 370 190 382 190C395 190 409 191 420 195C431 198 441 205 449 211C456 218 462 226 465 234C468 242 467 252 464 260Z" stroke-opacity="0.45"/>
+    <path d="M505 260C501 270 491 280 484 289C477 298 471 306 463 314C456 321 450 330 440 336C430 342 416 346 403 348C391 351 375 348 364 350C352 351 343 353 332 357C322 361 312 370 300 374C288 378 272 382 260 380C247 379 235 371 226 364C217 358 212 348 204 342C197 335 189 330 180 325C171 320 159 316 149 309C139 303 129 296 120 288C111 280 101 270 96 260C90 250 85 237 87 227C89 217 98 205 108 197C119 189 136 184 149 178C162 173 175 169 188 165C201 160 212 155 225 154C238 152 253 154 266 158C278 161 290 172 300 176C310 181 315 186 325 186C335 186 345 180 359 177C373 174 392 168 409 167C425 167 443 170 457 175C471 180 483 188 492 197C500 206 507 217 509 228C511 238 509 250 505 260Z" stroke-opacity="0.4"/>
+    <path d="M546 260C540 272 528 283 519 294C511 305 503 314 495 324C486 333 478 343 466 350C454 357 436 361 421 363C406 366 388 363 375 365C361 368 352 372 340 378C327 384 315 396 300 401C285 406 265 410 251 407C236 404 222 393 211 385C200 377 195 366 185 358C175 351 164 346 152 340C140 334 124 329 111 322C98 314 84 306 73 295C62 285 50 273 44 260C38 247 34 232 38 219C42 207 56 194 70 185C84 175 106 170 122 164C139 157 153 152 168 148C183 143 197 137 212 136C227 135 246 138 261 143C275 148 288 160 300 165C312 169 317 173 330 171C343 169 357 158 376 153C394 148 420 141 440 140C461 140 483 145 499 152C516 159 529 170 539 182C548 193 555 207 556 220C557 233 552 248 546 260Z" stroke-opacity="0.34"/>
+    <path d="M588 260C579 274 564 287 554 299C544 312 536 323 526 334C516 345 507 357 492 364C478 372 456 375 439 378C421 381 402 378 386 382C371 386 362 393 347 401C333 410 318 426 300 431C282 437 258 440 241 435C224 431 209 417 196 407C183 397 176 385 163 377C151 368 136 364 120 358C104 351 84 345 67 336C51 327 34 316 21 303C7 291 -7 275 -12 260C-18 245 -20 226 -13 211C-6 197 14 183 32 172C50 162 77 156 96 149C116 143 132 137 149 131C167 126 182 119 200 119C218 118 239 123 256 129C273 135 287 149 300 153C313 156 320 156 336 152C352 147 373 131 396 124C420 117 452 108 477 109C502 109 528 117 547 126C565 136 580 151 590 165C600 179 605 197 605 213C605 228 596 246 588 260Z" stroke-opacity="0.29"/>
+    <path d="M628 260C617 277 600 291 588 305C576 319 569 332 557 344C546 357 535 370 518 378C501 386 476 389 456 393C436 397 416 394 399 400C382 406 373 417 356 428C340 439 321 459 300 465C279 471 251 472 231 466C211 460 195 441 180 430C165 418 156 405 140 397C124 388 104 385 83 377C63 370 38 363 18 352C-2 342 -22 328 -38 312C-53 297 -68 278 -73 260C-77 242 -77 220 -65 203C-54 187 -27 171 -4 160C18 149 49 144 72 136C95 129 112 122 131 116C150 110 168 102 188 102C208 102 233 110 252 116C270 122 285 137 300 139C315 141 324 136 344 128C365 119 392 98 421 89C451 79 490 71 520 72C550 74 578 86 599 98C619 111 634 130 643 148C653 165 657 186 654 205C652 224 639 243 628 260Z" stroke-opacity="0.23"/>
+    <path d="M666 260C653 279 634 294 621 310C608 326 601 341 588 354C576 368 563 383 543 392C524 401 495 403 473 408C451 412 431 411 413 419C395 428 386 445 367 459C348 473 324 496 300 502C276 509 243 506 220 497C197 489 181 467 163 453C145 440 134 428 114 419C94 410 67 408 42 400C17 392 -14 384 -38 371C-62 358 -85 341 -101 322C-117 304 -133 281 -136 260C-139 239 -133 214 -117 195C-100 177 -66 161 -38 149C-10 138 25 132 50 124C75 116 92 107 114 101C135 95 155 86 177 87C200 87 227 98 248 104C268 110 282 124 300 123C318 122 329 110 355 97C380 84 416 57 452 46C487 35 534 28 568 31C602 35 633 51 654 68C676 84 691 108 699 129C707 151 708 176 702 198C697 219 680 241 666 260Z" stroke-opacity="0.18"/>
+  </svg>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Primary">
+      <a class="who" href="index.html">Evan Nalu Foster</a>
+      <div class="navlinks">
+        <a href="#flagship">Work</a>
+        <a href="#builds">Builds</a>
+        <a href="#open-source">Open source</a>
+        <a href="#broke">What broke</a>
+        <a href="resume.html">Résumé</a>
+        <a href="html/scratch.html">Island Eats</a>
+        <a href="#contact" class="em">Email me</a>
+      </div>
+    </nav>
+
+    <div class="hero-body">
+      <p class="from">Kāneʻohe → Provo</p>
+      <h1>Evan Nalu Foster</h1>
+      <!-- THE HERO LINE IS STILL HIS TO CHOOSE. Alternates written for this page:
+           A) AI solution engineer. I write down what breaks.
+           B) Business student. Ships production AI.
+           C) I build second brains, and I write down what breaks.
+           The <title> and Open Graph tags carry "Systems-thinker" and would need
+           the same word changed by hand. -->
+      <p class="hero-line">Systems-thinker. I write down what breaks.</p>
+      <p class="role">AI Solution Engineer | AI Foundry @ BYU</p>
+      <p class="bio">From Kāneʻohe, Oʻahu. Pre-Business at BYU Marriott in Provo. Forward Deployed AI Engineer at the AI Foundry @ BYU, a limited-enrollment consulting firm that ships production AI for paying clients, and AI Solution Engineer at Visp, a 30-year-old billing and operations platform for internet service providers. The failures on this page get more room than the wins.</p>
+      <p class="bio hero-sub">I build things for real businesses and a second brain for myself. Everything below is a live link or a failure.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#builds">See the builds</a>
+        <a class="btn" href="resume.html">Read the résumé</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
 <div class="wrap">
-<div class="bento" id="main">
 
-<!-- ==========================================================================
-     ROW 1, CARD 1: BRAND
-     The pill says where he is from and where he is now, because that is a fact
-     the vault holds. It does not say "personal portfolio", which is the
-     reference's copy rather than his.
-========================================================================== -->
-<section class="card c3" aria-labelledby="brandname">
-  <span class="pill"><span class="dot" aria-hidden="true"></span>Kāneʻohe → Provo</span>
-
-  <h1 class="brand-name" id="brandname">Evan Nalu<br>Foster</h1>
-
-  <!-- The role line is his headline everywhere else, so it is the same here.
-       The bio below names the three seats he actually holds today rather than a
-       list of what he makes; the making is the "What I do" row. -->
-  <p class="role">AI Solution Engineer | AI Foundry @ BYU</p>
-
-  <p class="bio">From Kāneʻohe, Oʻahu. Pre-Business at BYU Marriott in Provo. Forward Deployed AI Engineer at the AI Foundry @ BYU, a limited-enrollment consulting firm that ships production AI for paying clients, and AI Solution Engineer at Visp, a 30-year-old billing and operations platform for internet service providers. The failures on this page get more room than the wins.</p>
-
-  <!-- Small stack icons with labels, as in the reference's brand card. Hand-drawn
-       marks, not vendor logos. -->
-  <div class="stackrow">
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7l4 5-4 5"/><path d="M12 17h8"/></svg>Claude Code</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 6L4 12l5 6"/><path d="M15 6l5 6-5 6"/></svg>TypeScript</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 16V8l6 8V8"/></svg>Next.js</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/></svg>Node.js</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Postgres</span>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     ROW 1, CARD 2: HERO
-     PLACEHOLDER, FOR EVAN TO REWRITE. The positioning line and the sentence
-     below it are both drafts. "Systems-thinker" is his own word for his mind;
-     "Builder" was left out on purpose because the vault records it was never
-     his choice of label. Two alternates are in the build report.
-========================================================================== -->
-<section class="card c6 hero" aria-labelledby="heroline">
-  <nav class="topnav" aria-label="Primary">
-    <span class="who">Evan Nalu Foster</span>
-    <div class="navlinks">
-      <a href="#flagship">Work</a>
-      <a href="#open-source">Open source</a>
-      <a href="#broke">What broke</a>
-      <a href="resume.html">Résumé</a>
-      <a href="#contact" class="btn">Email me</a>
-    </div>
-  </nav>
-
-  <div class="hero-grid">
+<section class="sect" aria-labelledby="whatido">
+  <header><h2 id="whatido">What I do</h2></header>
+  <div class="does">
     <div>
-      <!-- THE HERO LINE IS STILL HIS TO CHOOSE.
-           The line below is the default and stays until he picks. Three
-           alternates, written for this page; to swap one in, replace the two
-           lines inside the <h1> with the pair given here. Nothing else on the
-           page depends on the wording, except the <title> and the Open Graph
-           tags at the top, which carry "Systems-thinker" and would need the
-           same word changed by hand.
-
-           A) AI solution engineer.
-              I write down what breaks.
-
-           B) Business student.
-              Ships production AI.
-
-           C) I build second brains,
-              and I write down what breaks.
-      -->
-      <h1 id="heroline">Systems-thinker.<br><span class="accent">I write down what breaks.</span></h1>
-      <p>I build things for real businesses and a second brain for myself. Everything below is a live link or a failure.</p>
-      <a class="btn btn-solid" href="#builds">See the builds <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></a>
-    </div>
-
-    <div class="hero-art">
-      <!-- The reference has a glowing illustration of a person at a laptop. There
-           is no such illustration of Evan, so this is layered wave curves in the
-           lime-to-orange accent instead. Nalu, his middle name, is Hawaiian for
-           waves. Decorative, so it is hidden from screen readers. -->
-      <svg viewBox="0 0 320 150" width="100%" height="130" aria-hidden="true" focusable="false" style="display:block">
-        <defs>
-          <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#c6f542"/>
-            <stop offset="100%" stop-color="#f5a742"/>
-          </linearGradient>
-          <filter id="wglow" x="-30%" y="-60%" width="160%" height="260%">
-            <feGaussianBlur stdDeviation="5" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <g fill="none" stroke="url(#wg)" filter="url(#wglow)" stroke-linecap="round">
-          <path d="M4 112 C 48 68, 92 68, 136 100 S 232 132, 316 74" stroke-width="2.4" opacity=".95"/>
-          <path d="M4 126 C 52 88, 100 88, 148 116 S 240 146, 316 92" stroke-width="1.8" opacity=".62"/>
-          <path d="M4 96 C 44 52, 96 50, 140 82 S 236 116, 316 56" stroke-width="1.4" opacity=".4"/>
-          <path d="M4 78 C 40 40, 100 34, 144 64 S 238 98, 316 40" stroke-width="1" opacity=".22"/>
-        </g>
-        <circle cx="286" cy="30" r="3.5" fill="#c6f542" opacity=".9"/>
-      </svg>
-
-      <!-- A photo of Evan goes here when there is one: a square image, about 320
-           by 320, sat directly under the wave drawing inside this .hero-art
-           column. Until then the column is the drawing alone. There is
-           deliberately no dashed placeholder box: a note to the builder does not
-           belong on the visitor's screen, and no stock photo stands in for him.
-           To add it, drop an <img> in right here and give it
-           style="border-radius:18px;display:block;width:100%;height:auto". -->
-    </div>
-  </div>
-
-  <span class="badge badge-abs" aria-hidden="true">EF</span>
-</section>
-
-<!-- ==========================================================================
-     ROW 1, CARD 3: QUICK LINKS
-     The reference's phone mockup is a picture of a menu. This one is the menu.
-     Every row is a real in-page anchor, so the card earns its space instead of
-     showing a nav that does nothing.
-========================================================================== -->
-<nav class="card phone c3" aria-label="Jump to a section">
-  <div class="phone-head">
-    <span>Jump to</span>
-    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-  </div>
-
-  <a class="navrow" href="#flagship">The flagship <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a class="navrow" href="#builds">The builds <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a class="navrow" href="#open-source">Open source <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a class="navrow" href="#broke">What broke <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a class="navrow" href="#brain">The brain <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <a class="navrow" href="#contact">Contact <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-
-  <div class="phone-foot">
-    <span class="dot" aria-hidden="true"></span>
-    <span class="badge" aria-hidden="true">EF</span>
-  </div>
-</nav>
-
-<!-- ==========================================================================
-     ROW 2: WHAT I DO
-     Five columns with thin dividers, matching the reference. The descriptions
-     say what the thing is and one true constraint, not what it is worth.
-========================================================================== -->
-<section class="card c12" aria-labelledby="whatido">
-  <h2 class="sect-h" id="whatido">What I do</h2>
-  <hr class="rule">
-  <div class="five">
-    <div>
-      <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18.5h2"/><path d="M19.5 8.5a4 4 0 010 7"/><path d="M4.5 8.5a4 4 0 000 7"/></svg>
       <h3>AI phone receptionists</h3>
       <p>Voice agents for small businesses, built on Vapi and Claude over an Express backend. The server computes the facts. The model never invents them.</p>
     </div>
     <div>
-      <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>
       <h3>Second brains</h3>
       <p>A two-layer archive and wiki that a language model maintains. I built mine first and use it every day, and now I build them for other people.</p>
     </div>
     <div>
-      <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>
       <h3>Study systems</h3>
       <p>A spaced-recall drill built out of my own lectures and textbooks, so the questions come from the course rather than from a stranger's deck.</p>
     </div>
     <div>
-      <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/></svg>
       <h3>Websites</h3>
       <p>Astro and Next.js when a site needs a framework, and hand-written HTML when it does not. This page is the second kind.</p>
     </div>
     <div>
-      <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6.5" cy="7" r="2.5"/><circle cx="17.5" cy="7" r="2.5"/><path d="M2.5 19c0-2.8 1.8-4.5 4-4.5s4 1.7 4 4.5"/><path d="M13.5 19c0-2.8 1.8-4.5 4-4.5s4 1.7 4 4.5"/></svg>
       <h3>Forward-deployed work</h3>
       <p>I join a development team's daily scrum and sprint cadence and work on their live systems, instead of handing over a deck and leaving.</p>
     </div>
   </div>
 </section>
 
-<!-- ==========================================================================
-     THE FLAGSHIP ARC
-     The first thing under the hero, and the shape of the whole page: one
-     system built privately, the core of it cut loose as open source, and the
-     same idea built again inside a company. The three panels are meant to be
-     read left to right as one story rather than as three separate builds.
-
-     WHAT IS SAID ABOUT VISP, AND WHY IT IS NARROW. The third panel names the
-     company and describes the system, and stops there. No code, no
-     screenshots, nothing internal, no client names, no counts beyond the ones
-     in this panel. Those facts are the ones Evan cleared for this page on
-     2026-09-19; anything beyond them needs asking him again, not guessing.
-========================================================================== -->
-<section class="card c12" id="flagship" aria-labelledby="flagshiph">
-  <span class="eyebrow">The flagship</span>
-  <h2 class="sect-h" id="flagshiph" style="margin-top:8px">One system, three ways</h2>
-  <p style="margin-top:12px;max-width:80ch">I built a second brain for myself, released the machinery of it so anyone can run their own, and then built the same thing for a company. The private one runs my life, so what is public about it is the operating record rather than the contents.</p>
-
-  <div class="arc">
-
-    <article>
-      <span class="step">01 · Built for myself</span>
-      <h3>My second brain</h3>
-      <p>Two layers: every source kept whole, and a wiki compiled on top of it that a language model maintains and rewrites as new things land. It has been running daily since July 2026 and it is where everything else on this page gets written down.</p>
-      <p>It stays private, because it holds my life. The receipts are public: a nightly census of what it did, and a postmortem file of everything I have broken.</p>
-      <div class="arc-foot">
-        <span class="tag">Private</span>
-        <a class="btn" href="#brain">See the receipts <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-
-    <article>
-      <span class="step">02 · Released</span>
-      <h3>The second-brain starter kit</h3>
-      <p>The machinery of that brain with my life taken out: a constitution file the model reads first, honesty gates that block a commit on a broken or one-way link, search-first retrieval, a commit script that lets several Claude sessions share one folder, a reminders ledger and a postmortem file.</p>
-      <p>You bring your own notes. Everything that keeps mine honest is in the folder.</p>
-      <div class="arc-foot">
-        <span class="tag">Open source</span>
-        <a class="btn" href="builds/second-brain-kit/index.html">How to run it <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-
-    <article>
-      <span class="step">03 · Built for a company</span>
-      <h3>A company brain at Visp</h3>
-      <p>Visp is a 30-year-old billing and operations platform for internet service providers. I am an AI Solution Engineer there as an independent contractor, on the development team's daily scrum and sprint cadence, working on live systems.</p>
-      <p>I built the company's second brain: a hosted MCP server with OAuth sign-in, three permission roles, an audit trail, and connectors for both Claude and ChatGPT, covered by 128 automated checks.</p>
-      <div class="arc-foot">
-        <span class="tag">Since August 2026</span>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ==========================================================================
-     ROW 3, CARD 1: FEATURED BUILDS
-     Every entry is a URL that returned 200 on 2026-09-10. Nothing here is a
-     concept, a mockup or a "coming soon". The button opens the live thing,
-     which is why there is no case-study link: there are no case studies.
-========================================================================== -->
-<section class="card c8" id="builds" aria-labelledby="buildsh">
-  <div class="carousel-head">
-    <div>
-      <span class="eyebrow">Featured builds</span>
-      <h2 class="sect-h" id="buildsh" style="margin-top:8px">Five things that are live right now</h2>
-    </div>
-    <div class="controls" data-carousel-controls>
-      <span class="counter" data-counter aria-hidden="true">01 / 05</span>
-      <button class="rnd" type="button" data-prev aria-label="Previous build"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="rnd" type="button" data-next aria-label="Next build"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-  </div>
-
-  <div data-carousel>
-
-    <!-- 1 -->
-    <article class="build is-active">
-      <div class="shot" aria-hidden="true">
-        <div class="shot-bar"><i></i><i></i><i></i></div>
-        <div class="shot-body"><b></b><i style="width:92%"></i><i style="width:76%"></i><i style="width:84%"></i></div>
-        <div class="shot-url">evannalu.com</div>
-      </div>
-      <div>
-        <h3>Nalu Agency</h3>
-        <p>AI receptionists and company brains for Oʻahu businesses. The honest version: one paying client so far, and it churned; I had built way more than what they were paying for.</p>
-        <!-- "Still live, still taking calls" is a fact about THE AGENCY, and it
-             used to sit third, directly under the churn line, where the only
-             thing it could be read as was the churned client's phone line still
-             answering. It is now first and carries its own subject, so the three
-             bullets read in the order they happened to the agency rather than
-             leaving a dangling "it". The client is never named on this page. -->
-        <ul class="checks">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>The agency is still live, still taking calls.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>First paying client was a salon, July 2026.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>It churned in August 2026.</span></li>
-        </ul>
-        <a class="btn" href="https://evannalu.com" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-
-    <!-- 2
-         The partner company is named nowhere on this page, in the copy or in the
-         markup. The build itself is public and returns 200, so the link stands on
-         its own; the relationship behind it is not this page's to announce. -->
-    <article class="build">
-      <div class="shot" aria-hidden="true">
-        <div class="shot-bar"><i></i><i></i><i></i></div>
-        <div class="shot-body"><b style="width:56%"></b><i style="width:86%"></i><i style="width:72%"></i><i style="width:90%"></i></div>
-        <div class="shot-url">ifn-site.vercel.app</div>
-      </div>
-      <div>
-        <h3>The IFN receptionist and site</h3>
-        <p>An AI receptionist and website proof-of-concept for a small fiber ISP. Built with Hunter Calton for a partner.</p>
-        <ul class="checks">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>It reads the subscriber's line before it speaks.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>It tells an outage from a dead router, and both from home WiFi.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Verification is a PIN or a callback to the number on file.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Never the last four of a Social Security number.</span></li>
-        </ul>
-        <a class="btn" href="https://ifn-site.vercel.app" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-
-    <!-- 3 -->
-    <article class="build">
-      <div class="shot" aria-hidden="true">
-        <div class="shot-bar"><i></i><i></i><i></i></div>
-        <div class="shot-body"><b style="width:50%"></b><i style="width:88%"></i><i style="width:70%"></i><i style="width:80%"></i></div>
-        <div class="shot-url">isthebestpersonintheworld.com</div>
-      </div>
-      <div>
-        <h3>A couples app</h3>
-        <p>A dozen-plus two-player activities for couples who are apart, so a long-distance evening has something to do together besides a video call.</p>
-        <ul class="checks">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>One-day sprint to a live deploy, 2026-08-16.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Runs on Fly.io with Supabase.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Two players, one room, no accounts to set up.</span></li>
-        </ul>
-        <a class="btn" href="https://www.isthebestpersonintheworld.com" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-
-    <!-- 4 -->
-    <article class="build">
-      <div class="shot" aria-hidden="true">
-        <div class="shot-bar"><i></i><i></i><i></i></div>
-        <div class="shot-body"><b style="width:44%"></b><i style="width:80%"></i><i style="width:92%"></i><i style="width:66%"></i></div>
-        <div class="shot-url">byu-match.vercel.app</div>
-      </div>
-      <div>
-        <h3>BYU Match</h3>
-        <p>A values-based matching app for students. I built it and abandoned it in one April afternoon, then picked it back up in September 2026 as Y Match.</p>
-        <ul class="checks">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Built and abandoned in a single afternoon.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Revived under a small university grant.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Matches on stated values, not on photos.</span></li>
-        </ul>
-        <a class="btn" href="https://byu-match.vercel.app" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-
-    <!-- 5 -->
-    <article class="build">
-      <div class="shot" aria-hidden="true">
-        <div class="shot-bar"><i></i><i></i><i></i></div>
-        <div class="shot-body"><b style="width:38%"></b><i style="width:74%"></i><i style="width:86%"></i><i style="width:60%"></i></div>
-        <div class="shot-url">pointy.help</div>
-      </div>
-      <div>
-        <h3>Pointy</h3>
-        <p>A desktop cursor-guide, built with a friend. I left the project in May 2026. It is still up, which is the only reason it is on this list.</p>
-        <ul class="checks">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Built with a friend, not alone.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>I stepped away in May 2026.</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Listed because it works, not because I finished it.</span></li>
-        </ul>
-        <a class="btn" href="https://pointy.help" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- This line used to list four repository names off the GitHub account. One
-       of them was a client's name, and a client the page also describes as
-       churned, so naming it here put the client on the page twice over. The
-       line now points at the account and at the releases section, and the
-       client's name appears nowhere on this site. -->
-  <p class="also">Everything above is a link you can open. What I have released to clone is <a href="#open-source">further down this page</a>, and the account is <a href="https://github.com/NaluKicks-808" rel="noopener">github.com/NaluKicks-808</a>.</p>
-</section>
-
-<!-- ==========================================================================
-     ROW 3, CARD 2: THE BRAIN, BY THE NUMBERS
-     The brain itself is private and its dashboard is behind a key, so the
-     gated URL is not linked here as if it were a build. What is public is the
-     census and the teardown below it. These four numbers are the only exact
-     counts on the page, and a script produced them on the date in the caption.
-========================================================================== -->
-<section class="card c4" id="brain" aria-labelledby="brainh">
-  <span class="eyebrow">Private build, public receipts</span>
-  <h2 class="sect-h" id="brainh" style="margin-top:8px">The brain, by the numbers</h2>
-  <p style="margin-top:12px;font-size:14px">A second brain I have been running since July 2026. Two layers: every source kept whole, and a wiki compiled on top of it that a language model maintains. Its dashboard sits behind a key, so what I can show you is the census and the failures.</p>
-
-  <!-- Every number below carries an id because the script at the bottom of this
-       file replaces it with a fresher one when jarvis.evannalu.com answers. The
-       values here are a real snapshot taken on 2026-09-10, so the page is honest
-       with the script switched off. "Running since" has an id for symmetry and is
-       never upgraded: it is a fact about the project, not a measurement. -->
-  <div class="stats">
-    <div class="stat"><b id="c-wiki">282</b><span>wiki pages</span></div>
-    <div class="stat"><b id="c-postmortems">29</b><span>postmortems</span></div>
-    <div class="stat"><b id="c-tests">2,564</b><span>tests in its tooling</span></div>
-    <div class="stat"><b id="c-since">July 2026</b><span>running since</span></div>
-  </div>
-
-  <p class="meta">Snapshot <span id="c-date">2026-09-10</span>, measured by the vault's own scripts, not typed.</p>
-
-  <!-- THE TELEMETRY LINE. Yesterday's work, in the order a stranger cares about
-       it: what was built, what was learned, whether the machine is still running,
-       and only then the size of the thing. Tokens are last on purpose: they are
-       the least meaningful number here and the easiest to mistake for a boast.
-       They are also not a cost: the total counts cache reads, which are most of
-       it, and no dollar figure appears anywhere on this page or in the file it
-       reads.
-
-       "M of K limbs" counts the scheduled jobs whose logs the measuring machine
-       could actually READ. Jobs belonging to the other machine are not counted as
-       broken, because a laptop cannot see the always-on machine's logs; the census
-       file carries that number separately as `unjudgeable`. -->
-  <p class="census">Last 30 days: <b id="c-commits">774</b> commits · Yesterday: <b id="c-answers">11</b> answers in the drill · <b id="c-limbs">1 of 1 limb</b> on schedule · <b id="c-tokens">900M</b> tokens through the brain.</p>
-
-  <!-- WHAT THE SPARKLINE IS, since it is the one thing here with no label.
-       Thirty days of tokens through the brain, one point per day, drawn from the
-       same census file. It is a PUBLIC PRESENCE SIGNAL and nothing more: it says
-       the thing is alive and roughly how hard it has been working, and it cannot
-       be read off precisely, which is the intent. Evan approved it on 2026-09-10
-       ("as long as it is a representation that we are building stuff and it is
-       kinda subtly there"). It stays because he asked for it, and it is the one
-       element on this page to delete first if he changes his mind. Remove this
-       comment, the <svg> below, the .spark rule, and the sparkline block in the
-       script at the bottom. Nothing else depends on it. -->
-  <svg class="spark" id="c-spark" viewBox="0 0 220 28" width="220" height="28" preserveAspectRatio="none" role="img" aria-label="Sparkline: tokens through the brain on each of the 30 days ending 2026-09-09, peaking on the last day at 900M.">
-    <polyline id="c-spark-line" fill="none" stroke="#c6f542" stroke-opacity=".34" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" points="1.0,25.2 8.5,25.9 16.0,25.9 23.6,22.1 31.1,25.3 38.6,9.3 46.1,5.7 53.6,3.9 61.1,19.3 68.7,21.9 76.2,11.4 83.7,24.4 91.2,23.9 98.7,18.4 106.2,24.3 113.8,16.3 121.3,22.7 128.8,26.0 136.3,26.0 143.8,26.0 151.3,26.0 158.9,25.0 166.4,24.8 173.9,23.9 181.4,14.7 188.9,15.6 196.4,15.2 204.0,17.0 211.5,22.7 219.0,2.0"/>
-  </svg>
-</section>
-
-<!-- ==========================================================================
-     OPEN SOURCE RELEASES
-     The section's rule is in its own header, the way the builds rule is: every
-     item is a link you can open or a repository you can clone. Each card leads
-     to a page in builds/<slug>/ that says what the thing is, why it exists, how
-     a non-technical person starts it, and one thing it does not do.
-
-     THE REPOSITORIES GO UP FIRST. Each card and each page links to
-     github.com/NaluKicks-808/<slug>. Those repositories do not exist yet. This
-     section ships only after they do, otherwise the page breaks its own rule in
-     six places at once.
-========================================================================== -->
-<section class="card c12" id="open-source" aria-labelledby="osh">
-  <span class="eyebrow">Open source</span>
-  <h2 class="sect-h" id="osh" style="margin-top:8px">Nine releases, and every one is a link you can open or a repository you can clone</h2>
-  <p style="margin-top:12px;max-width:80ch">These are the parts of my own setup, and one field trial I ran on it, that turned out to work for anything, so I took my life out of them and released them. Each page below says what it is, why I built it, how to start it if you have never used Claude Code, and the one thing it does not do.</p>
-
-  <div class="rel">
-
-    <a class="relcard" href="builds/second-brain-kit/index.html">
-      <h3>The second-brain starter kit</h3>
-      <p>The machinery of my second brain with my life taken out: the constitution file, the honesty gates, search-first retrieval, the shared commit script, a reminders ledger and a postmortem file.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">second-brain-kit</span>
-    </a>
-
-    <a class="relcard" href="builds/claude-code-hooks/index.html">
-      <h3>Four Claude Code hooks</h3>
-      <p>One injects "read the brain first" at the start of a session. One blocks a question to you until the brain has been read. One refuses a second to-do list. One makes an agent measure a job before it spends tokens on it.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">claude-code-hooks</span>
-    </a>
-
-    <a class="relcard" href="builds/ats-resume-pipeline/index.html">
-      <h3>The ATS resume pipeline</h3>
-      <p>A one-page HTML resume rendered to PDF with headless Chrome, plus a check that reads the PDF back the way an applicant-tracking parser does and refuses anything side by side.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">ats-resume-pipeline</span>
-    </a>
-
-    <a class="relcard" href="builds/grillme-skill/index.html">
-      <h3>Grill me</h3>
-      <p>A Claude Code skill that interviews you before it writes about you, asking only what your notes cannot already answer.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">grillme-skill</span>
-    </a>
-
-    <a class="relcard" href="builds/wtfhappened-skill/index.html">
-      <h3>What the hell happened</h3>
-      <p>A Claude Code skill that turns a caught failure into a four-question postmortem, and does not let it end anywhere except a fix a machine enforces.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">wtfhappened-skill</span>
-    </a>
-
-    <a class="relcard" href="builds/resume-format-skill/index.html">
-      <h3>One resume format</h3>
-      <p>A Claude Code skill that keeps every resume bullet and LinkedIn entry in one shape: verb first, no first person, one tense per line, a number with its period.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">resume-format-skill</span>
-    </a>
-
-    <a class="relcard" href="builds/jev-field-trial/index.html">
-      <h3>A field trial of Jev</h3>
-      <p>A fast judgment model tested on real decisions inside my second brain, with the pass mark written before every run and the failures published beside the wins.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">jev-field-trial</span>
-    </a>
-
-    <a class="relcard" href="builds/vault-search-bench/index.html">
-      <h3>Vault search bench</h3>
-      <p>A search test for any folder of linked notes that needs no labelling, because the links you already wrote are the answer key. Plain rankers built in, and a plug for your own.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">vault-search-bench</span>
-    </a>
-
-    <a class="relcard" href="builds/jev-field-guide-skill/index.html">
-      <h3>The Jev field guide</h3>
-      <p>A Claude Code skill of field notes on Jev: which question shape fits which job, how to set the pass mark first, and the traps my trial fell into.</p>
-      <span class="more">How to run it <span aria-hidden="true">→</span></span>
-      <span class="slug" style="margin-top:8px">jev-field-guide-skill</span>
-    </a>
-
-  </div>
-</section>
-
-<!-- ==========================================================================
-     ROW 4: THE TEARDOWN
-     This is the centrepiece, not the work section. Three real failures out of
-     the brain's own postmortem file, each in three parts: what happened, why,
-     and the machine that now stops it. No blame, and no claim of a fix where
-     there is not one. The middle one was caught by Evan, and the third was
-     his own rule broken by his own session hours after writing it.
-========================================================================== -->
-<section class="card c12" id="broke" aria-labelledby="brokeh">
-  <span class="eyebrow">The teardown</span>
-  <h2 class="sect-h" id="brokeh" style="margin-top:8px">Three things I broke, and what watches for them now</h2>
-  <p style="margin-top:12px;max-width:78ch">These are taken straight out of the postmortem file the brain keeps on itself. They are here because a list of things that worked is not evidence of anything.</p>
-
-  <div class="tears">
-
-    <article class="tear">
-      <span class="num">01</span>
-      <h3>Eighteen days of sales calls, recorded and filed and never transcribed</h3>
-      <dl>
-        <dt>What happened</dt>
-        <dd>A nightly job fired on schedule for eighteen days, wrote nothing and reported nothing. Four call recordings sat untranscribed the whole time because the transcription service wanted a Content-Length header that a presigned link never sends.</dd>
-        <dt>Why</dt>
-        <dd>A job whose normal output is "nothing happened tonight" looks exactly like a dead one, and nothing was watching the difference.</dd>
-        <dt>The machine now</dt>
-        <dd>A check built this week reads every scheduled job's cadence and its log's last write, then names the limb that stopped instead of the symptom. It covers three of the four failures of this kind. This one was scheduled outside that system, so it stays paused and the gap is named rather than closed. A gap you can see beats a fix you cannot.</dd>
-      </dl>
-    </article>
-
-    <article class="tear">
-      <span class="num">02</span>
-      <h3>Fifteen thousand messages handed to one agent</h3>
-      <dl>
-        <dt>What happened</dt>
-        <dd>A background agent was handed an entire message backlog, roughly 907,000 tokens, with one thread inside it worth three context windows on its own. It would have run out of room partway through and written a confident summary of whatever fraction it had read.</dd>
-        <dt>Why</dt>
-        <dd>Every coverage rule in the system governed reading. None of them governed handing work off, and handing work off feels like scheduling rather than reading. Evan caught it from one line of the launch message.</dd>
-        <dt>The machine now</dt>
-        <dd>Measure a corpus before it is handed off, split it to fit, and make every worker report coverage as a fraction, "read 1,847 of 1,847", instead of the word absorbed. Parallel workers get separate files to write to.</dd>
-      </dl>
-    </article>
-
-    <article class="tear">
-      <span class="num">03</span>
-      <h3>The session that wrote the rule about autostash and then ran it anyway</h3>
-      <dl>
-        <dt>What happened</dt>
-        <dd>The commit script starts by stashing every uncommitted file and reapplying it after a rebase. A session ran it while three agents were mid-write, hours after writing down that doing so is how work gets lost. The reapply conflicted, left conflict markers in a tracked file, and the session kept dispatching work against a tree it believed was clean.</dd>
-        <dt>Why</dt>
-        <dd>The command's output was piped through tail, so the sentence saying the reapply had failed went straight to the floor. Thirteen minutes passed before anyone looked.</dd>
-        <dt>The machine now</dt>
-        <dd>A daily check reads the stash list and reports every entry it cannot prove was already superseded.</dd>
-      </dl>
-    </article>
-
-  </div>
-
-  <p class="closer">Prose rules lose to machines. Every rule that matters here has a hook, a gate, or a detector behind it.</p>
-</section>
-
-<!-- ==========================================================================
-     ROW 5, CARD 1: TECH STACK
-     A 4 by 3 grid of tiles, as in the reference. Each glyph is hand-drawn
-     geometry rather than a company logo, so nothing here is hotlinked and
-     nothing is anyone else's trademark redrawn closely.
-========================================================================== -->
-<section class="card c4 stackcard" aria-labelledby="stackh">
-  <h2 class="sect-h" id="stackh">Tech stack</h2>
-  <div class="tiles">
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7l4 5-4 5"/><path d="M12 17h8"/></svg>Claude Code</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6L4 12l5 6"/><path d="M15 6l5 6-5 6"/></svg>TypeScript</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 16V8l8 9"/></svg>Next.js</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/></svg>Node.js</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="10" height="7" rx="3.5"/><rect x="10" y="13" width="10" height="7" rx="3.5"/></svg>Python</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Supabase</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Postgres</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5l8 14H4z"/></svg>Vercel</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M9.5 14l2.5 6 2.5-6"/></svg>Fly.io</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg>Vapi</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l6 17H6z"/><path d="M9.5 20a4 4 0 015 0"/></svg>Astro</div>
-    <div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l7 6-3 13H8L5 8z"/><path d="M12 2v19"/></svg>Obsidian</div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     ROW 5, CARD 2: THE ROAD
-     A plain chronology. The two numbers in it are historical career facts that
-     are fixed, so they are allowed in prose. Live counts are not, which is why
-     the brain's numbers live in the stat strip and nowhere else.
-========================================================================== -->
-<section class="card c8" id="road" aria-labelledby="roadh">
-  <span class="eyebrow">The road</span>
-  <h2 class="sect-h" id="roadh" style="margin-top:8px">How I got here</h2>
-  <ul class="road">
-    <li><span class="yr">2005</span><span class="what">Born in Honolulu.</span></li>
-    <li><span class="yr">Punahou</span><span class="what">Debate, second in the state. Two self-published books.</span></li>
-    <li><span class="yr">2021 to 2023</span><span class="what">A crypto lending startup with friends. We raised $200k in under an hour and peaked near $10M in deposits. It collapsed.</span></li>
-    <li><span class="yr">2022 to 2023</span><span class="what">BYU–Hawaii. Won a business-idea competition.</span></li>
-    <li><span class="yr">2023 to 2025</span><span class="what">Two-year mission in Cambodia, ending as an assistant to the mission president.</span></li>
-    <li><span class="yr">2026</span><span class="what">Back at BYU–Hawaii. A campus job, and mentoring new missionaries at the MTC.</span></li>
-    <li><span class="yr">Fall 2026</span><span class="what">BYU Marriott in Provo, Pre-Business. Forward Deployed AI Engineer at the AI Foundry @ BYU: I sourced client projects, run a client engagement end to end, and manage its team of two developers. AI Solution Engineer at Visp. Teaching assistant for a Marriott course on applying AI across business functions.</span></li>
-  </ul>
-</section>
-
-<!-- ==========================================================================
-     ROW 6, CARD 1: LET'S CONNECT
-     Same card shape as the reference, with the form removed. A static page
-     cannot post a form without a third-party endpoint, and a form that quietly
-     drops messages is worse than an address. LinkedIn is not listed because the
-     URL is not on file yet; its markup waits in a comment below.
-========================================================================== -->
-<section class="card c7" id="contact" aria-labelledby="contacth">
-  <h2 class="sect-h" id="contacth">Let's connect</h2>
-  <p style="margin-top:12px;max-width:52ch">No form here on purpose. A static page cannot send one, and a message that vanishes is worse than no message. Email is the fastest way to reach me.</p>
-
-  <div class="links">
-    <a class="linkrow" href="mailto:aloha@evannalu.com">
-      <span class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Email</span>
-      <span class="v">aloha@evannalu.com</span>
-    </a>
-
-    <a class="linkrow" href="https://github.com/NaluKicks-808" rel="noopener">
-      <span class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 00-2.8 17.5c.4.1.6-.2.6-.5v-2c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2-.2-4.1-1-4.1-4.4 0-1 .3-1.8.9-2.4-.1-.3-.4-1.2.1-2.4 0 0 .8-.3 2.5.9a8.6 8.6 0 014.6 0c1.7-1.2 2.5-.9 2.5-.9.5 1.2.2 2.1.1 2.4.6.6.9 1.4.9 2.4 0 3.4-2.1 4.2-4.1 4.4.3.3.6.9.6 1.8v2.7c0 .3.2.6.6.5A9 9 0 0012 3z"/></svg>GitHub</span>
-      <span class="v">github.com/NaluKicks-808</span>
-    </a>
-
-    <!-- LINKEDIN: the URL was not on file when this page was built, so the row
-         sat commented out rather than showing a visitor a dead "URL to add".
-         Evan supplied it on 2026-09-19 and the row is live. -->
-    <a class="linkrow" href="https://www.linkedin.com/in/evan-nalu-foster" rel="noopener">
-      <span class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10.5V17"/><path d="M7.5 7.4v.1"/><path d="M11.5 17v-3.6c0-1.6 3.5-1.8 3.5 0V17"/></svg>LinkedIn</span>
-      <span class="v">linkedin.com/in/evan-nalu-foster</span>
-    </a>
-  </div>
-
-  <p class="meta" style="margin-top:16px">Based in Kāneʻohe, Oʻahu. In Provo for the school year.</p>
-</section>
-
-<!-- ==========================================================================
-     ROW 6, CARD 2: FOOTER CTA
-========================================================================== -->
-<section class="card c5 cta" aria-label="Closing">
+<!-- THE FLAGSHIP ARC: one system built privately, cut loose as open source, and
+     built again inside a company. Read left to right as one story.
+     WHAT IS SAID ABOUT VISP, AND WHY IT IS NARROW: the third step names the
+     company and describes the system, and stops there. Those facts are the ones
+     Evan cleared on 2026-09-19; anything beyond them needs asking him again. -->
+<section class="sect" id="flagship" aria-labelledby="flagshiph">
+  <header>
+    <h2 id="flagshiph">One system, three ways</h2>
+    <p>The flagship.</p>
+  </header>
   <div>
-    <span class="dot" aria-hidden="true" style="display:inline-block;margin-bottom:18px"></span>
-    <h2>Let's build something that <em>actually works.</em></h2>
-    <p style="margin-top:14px">If you have a phone that rings more than you can answer, or an archive nobody can search, that is the shape of problem I take.</p>
-    <div class="footlinks">
-      <a href="mailto:aloha@evannalu.com">Email</a>
-      <a href="https://github.com/NaluKicks-808" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/evan-nalu-foster" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-  <div class="cta-foot">
-    <span class="meta">© 2026 Evan Foster · hand-written HTML, no framework.</span>
-    <span class="badge" aria-hidden="true">EF</span>
+    <p class="lead">I built a second brain for myself, released the machinery of it so anyone can run their own, and then built the same thing for a company. The private one runs my life, so what is public about it is the operating record rather than the contents.</p>
+    <ol class="arc">
+      <li>
+        <p class="step">Built for myself</p>
+        <h3>My second brain</h3>
+        <p>Two layers: every source kept whole, and a wiki compiled on top of it that a language model maintains and rewrites as new things land. It has been running daily since July 2026 and it is where everything else on this page gets written down.</p>
+        <p>It stays private, because it holds my life. The receipts are public: a nightly census of what it did, and a postmortem file of everything I have broken.</p>
+        <p class="foot"><span class="tag">Private</span><a href="#brain">See the receipts</a></p>
+      </li>
+      <li>
+        <p class="step">Released</p>
+        <h3>The second-brain starter kit</h3>
+        <p>The machinery of that brain with my life taken out: a constitution file the model reads first, honesty gates that block a commit on a broken or one-way link, search-first retrieval, a commit script that lets several Claude sessions share one folder, a reminders ledger and a postmortem file.</p>
+        <p>You bring your own notes. Everything that keeps mine honest is in the folder.</p>
+        <p class="foot"><span class="tag">Open source</span><a href="builds/second-brain-kit/index.html">How to run it</a></p>
+      </li>
+      <li>
+        <p class="step">Built for a company</p>
+        <h3>A company brain at Visp</h3>
+        <p>Visp is a 30-year-old billing and operations platform for internet service providers. I am an AI Solution Engineer there as an independent contractor, on the development team's daily scrum and sprint cadence, working on live systems.</p>
+        <p>I built the company's second brain: a hosted MCP server with OAuth sign-in, three permission roles, an audit trail, and connectors for both Claude and ChatGPT, covered by 128 automated checks.</p>
+        <p class="foot"><span class="tag">Since August 2026</span></p>
+      </li>
+    </ol>
   </div>
 </section>
 
-</div><!-- /.bento -->
+<!-- FEATURED BUILDS. Every entry is a URL that returned 200 on 2026-09-10. Nothing
+     here is a concept or a mockup. The Nalu Agency client and the IFN partner
+     company are never named on this page, in copy or markup. -->
+<section class="sect" id="builds" aria-labelledby="buildsh">
+  <header>
+    <h2 id="buildsh">Five things that are live right now</h2>
+    <p>Featured builds. Every one opens.</p>
+  </header>
+  <div>
+    <ul class="builds">
+      <li>
+        <div>
+          <h3>Nalu Agency</h3>
+          <a class="url" href="https://evannalu.com" rel="noopener">evannalu.com</a>
+        </div>
+        <div>
+          <p>AI receptionists and company brains for Oʻahu businesses. The honest version: one paying client so far, and it churned; I had built way more than what they were paying for.</p>
+          <ul class="checks">
+            <li>The agency is still live, still taking calls.</li>
+            <li>First paying client was a salon, July 2026.</li>
+            <li>It churned in August 2026.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>The IFN receptionist and site</h3>
+          <a class="url" href="https://ifn-site.vercel.app" rel="noopener">ifn-site.vercel.app</a>
+        </div>
+        <div>
+          <p>An AI receptionist and website proof-of-concept for a small fiber ISP. Built with Hunter Calton for a partner.</p>
+          <ul class="checks">
+            <li>It reads the subscriber's line before it speaks.</li>
+            <li>It tells an outage from a dead router, and both from home WiFi.</li>
+            <li>Verification is a PIN or a callback to the number on file.</li>
+            <li>Never the last four of a Social Security number.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>A couples app</h3>
+          <a class="url" href="https://www.isthebestpersonintheworld.com" rel="noopener">isthebestpersonintheworld.com</a>
+        </div>
+        <div>
+          <p>A dozen-plus two-player activities for couples who are apart, so a long-distance evening has something to do together besides a video call.</p>
+          <ul class="checks">
+            <li>One-day sprint to a live deploy, 2026-08-16.</li>
+            <li>Runs on Fly.io with Supabase.</li>
+            <li>Two players, one room, no accounts to set up.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>BYU Match</h3>
+          <a class="url" href="https://byu-match.vercel.app" rel="noopener">byu-match.vercel.app</a>
+        </div>
+        <div>
+          <p>A values-based matching app for students. I built it and abandoned it in one April afternoon, then picked it back up in September 2026 as Y Match.</p>
+          <ul class="checks">
+            <li>Built and abandoned in a single afternoon.</li>
+            <li>Revived under a small university grant.</li>
+            <li>Matches on stated values, not on photos.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Pointy</h3>
+          <a class="url" href="https://pointy.help" rel="noopener">pointy.help</a>
+        </div>
+        <div>
+          <p>A desktop cursor-guide, built with a friend. I left the project in May 2026. It is still up, which is the only reason it is on this list.</p>
+          <ul class="checks">
+            <li>Built with a friend, not alone.</li>
+            <li>I stepped away in May 2026.</li>
+            <li>Listed because it works, not because I finished it.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+    <p class="also">Everything above is a link you can open. What I have released to clone is <a href="#open-source">further down this page</a>, and the account is <a href="https://github.com/NaluKicks-808" rel="noopener">github.com/NaluKicks-808</a>.</p>
+  </div>
+</section>
+
 </div><!-- /.wrap -->
 
+<!-- THE BRAIN, BY THE NUMBERS. The brain is private and its dashboard is behind a
+     key, so it is not linked as a build. These are the only exact counts on the
+     page; each carries an id because the script at the bottom replaces it with a
+     fresher one. The baked values are a real snapshot from 2026-09-10. "Running
+     since" is a fact about the project and is never upgraded. -->
+<section class="navy brain" id="brain" aria-labelledby="brainh">
+  <div class="wrap">
+    <div class="sect">
+      <header>
+        <h2 id="brainh">The brain, by the numbers</h2>
+        <p>Private build, public receipts.</p>
+      </header>
+      <div>
+        <p class="lead">A second brain I have been running since July 2026. Two layers: every source kept whole, and a wiki compiled on top of it that a language model maintains. Its dashboard sits behind a key, so what I can show you is the census and the failures.</p>
+        <div class="stats">
+          <div class="stat"><b id="c-wiki">282</b><span>wiki pages</span></div>
+          <div class="stat"><b id="c-postmortems">29</b><span>postmortems</span></div>
+          <div class="stat"><b id="c-tests">2,564</b><span>tests in its tooling</span></div>
+          <div class="stat"><b id="c-since">July 2026</b><span>running since</span></div>
+        </div>
+        <!-- THE TELEMETRY LINE: what was built, whether the machine still runs, and
+             only then the size of the thing. Tokens are last on purpose and are not
+             a cost: the total counts cache reads. "M of K limbs" counts only the
+             scheduled jobs whose logs the measuring machine could read. -->
+        <ul class="census">
+          <li>Last 30 days: <b id="c-commits">774</b> commits</li>
+          <li>Yesterday: <b id="c-answers">11</b> answers in the drill</li>
+          <li><b id="c-limbs">1 of 1 limb</b> on schedule</li>
+          <li><b id="c-tokens">900M</b> tokens through the brain</li>
+        </ul>
+        <div class="snap">
+          <span>Snapshot <span id="c-date">2026-09-10</span>, measured by the vault's own scripts, not typed.</span>
+          <!-- THE SPARKLINE: thirty days of tokens, one point per day, a presence
+               signal and nothing more. Evan approved it on 2026-09-10. Delete it
+               first if he changes his mind: this svg and the sparkline block in the
+               script. Nothing else depends on it. -->
+          <svg class="spark" id="c-spark" viewBox="0 0 220 28" preserveAspectRatio="none" role="img" aria-label="Sparkline: tokens through the brain on each of the 30 days ending 2026-09-09, peaking on the last day at 900M.">
+            <polyline id="c-spark-line" fill="none" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="1.0,25.2 8.5,25.9 16.0,25.9 23.6,22.1 31.1,25.3 38.6,9.3 46.1,5.7 53.6,3.9 61.1,19.3 68.7,21.9 76.2,11.4 83.7,24.4 91.2,23.9 98.7,18.4 106.2,24.3 113.8,16.3 121.3,22.7 128.8,26.0 136.3,26.0 143.8,26.0 151.3,26.0 158.9,25.0 166.4,24.8 173.9,23.9 181.4,14.7 188.9,15.6 196.4,15.2 204.0,17.0 211.5,22.7 219.0,2.0"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- OPEN SOURCE RELEASES. Every item is a link you can open or a repository you
+     can clone. Each leads to builds/<slug>/, which says what the thing is, why it
+     exists, how a non-technical person starts it, and one thing it does not do. -->
+<section class="sect" id="open-source" aria-labelledby="osh">
+  <header>
+    <h2 id="osh">Nine releases you can open or clone</h2>
+    <p>Open source.</p>
+  </header>
+  <div>
+    <p class="lead">These are the parts of my own setup, and one field trial I ran on it, that turned out to work for anything, so I took my life out of them and released them. Each page below says what it is, why I built it, how to start it if you have never used Claude Code, and the one thing it does not do.</p>
+    <ul class="rel">
+      <li><a href="builds/second-brain-kit/index.html">
+        <h3>The second-brain starter kit</h3>
+        <p>The machinery of my second brain with my life taken out: the constitution file, the honesty gates, search-first retrieval, the shared commit script, a reminders ledger and a postmortem file.</p>
+        <span class="slug">second-brain-kit</span>
+      </a></li>
+      <li><a href="builds/claude-code-hooks/index.html">
+        <h3>Four Claude Code hooks</h3>
+        <p>One injects "read the brain first" at the start of a session. One blocks a question to you until the brain has been read. One refuses a second to-do list. One makes an agent measure a job before it spends tokens on it.</p>
+        <span class="slug">claude-code-hooks</span>
+      </a></li>
+      <li><a href="builds/ats-resume-pipeline/index.html">
+        <h3>The ATS resume pipeline</h3>
+        <p>A one-page HTML resume rendered to PDF with headless Chrome, plus a check that reads the PDF back the way an applicant-tracking parser does and refuses anything side by side.</p>
+        <span class="slug">ats-resume-pipeline</span>
+      </a></li>
+      <li><a href="builds/grillme-skill/index.html">
+        <h3>Grill me</h3>
+        <p>A Claude Code skill that interviews you before it writes about you, asking only what your notes cannot already answer.</p>
+        <span class="slug">grillme-skill</span>
+      </a></li>
+      <li><a href="builds/wtfhappened-skill/index.html">
+        <h3>What the hell happened</h3>
+        <p>A Claude Code skill that turns a caught failure into a four-question postmortem, and does not let it end anywhere except a fix a machine enforces.</p>
+        <span class="slug">wtfhappened-skill</span>
+      </a></li>
+      <li><a href="builds/resume-format-skill/index.html">
+        <h3>One resume format</h3>
+        <p>A Claude Code skill that keeps every resume bullet and LinkedIn entry in one shape: verb first, no first person, one tense per line, a number with its period.</p>
+        <span class="slug">resume-format-skill</span>
+      </a></li>
+      <li><a href="builds/jev-field-trial/index.html">
+        <h3>A field trial of Jev</h3>
+        <p>A fast judgment model tested on real decisions inside my second brain, with the pass mark written before every run and the failures published beside the wins.</p>
+        <span class="slug">jev-field-trial</span>
+      </a></li>
+      <li><a href="builds/vault-search-bench/index.html">
+        <h3>Vault search bench</h3>
+        <p>A search test for any folder of linked notes that needs no labelling, because the links you already wrote are the answer key. Plain rankers built in, and a plug for your own.</p>
+        <span class="slug">vault-search-bench</span>
+      </a></li>
+      <li><a href="builds/jev-field-guide-skill/index.html">
+        <h3>The Jev field guide</h3>
+        <p>A Claude Code skill of field notes on Jev: which question shape fits which job, how to set the pass mark first, and the traps my trial fell into.</p>
+        <span class="slug">jev-field-guide-skill</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- THE TEARDOWN. Three real failures out of the brain's own postmortem file, each
+     in three parts: what happened, why, and the machine that now stops it. No
+     claim of a fix where there is not one. -->
+<section class="sect" id="broke" aria-labelledby="brokeh">
+  <header>
+    <h2 id="brokeh">Three things I broke, and what watches for them now</h2>
+    <p>The teardown.</p>
+  </header>
+  <div>
+    <p class="lead">These are taken straight out of the postmortem file the brain keeps on itself. They are here because a list of things that worked is not evidence of anything.</p>
+    <div class="tears">
+      <article class="tear">
+        <h3>Eighteen days of sales calls, recorded and filed and never transcribed</h3>
+        <dl>
+          <dt>What happened</dt>
+          <dd>A nightly job fired on schedule for eighteen days, wrote nothing and reported nothing. Four call recordings sat untranscribed the whole time because the transcription service wanted a Content-Length header that a presigned link never sends.</dd>
+          <dt>Why</dt>
+          <dd>A job whose normal output is "nothing happened tonight" looks exactly like a dead one, and nothing was watching the difference.</dd>
+          <dt>The machine now</dt>
+          <dd>A check built this week reads every scheduled job's cadence and its log's last write, then names the limb that stopped instead of the symptom. It covers three of the four failures of this kind. This one was scheduled outside that system, so it stays paused and the gap is named rather than closed. A gap you can see beats a fix you cannot.</dd>
+        </dl>
+      </article>
+      <article class="tear">
+        <h3>Fifteen thousand messages handed to one agent</h3>
+        <dl>
+          <dt>What happened</dt>
+          <dd>A background agent was handed an entire message backlog, roughly 907,000 tokens, with one thread inside it worth three context windows on its own. It would have run out of room partway through and written a confident summary of whatever fraction it had read.</dd>
+          <dt>Why</dt>
+          <dd>Every coverage rule in the system governed reading. None of them governed handing work off, and handing work off feels like scheduling rather than reading. Evan caught it from one line of the launch message.</dd>
+          <dt>The machine now</dt>
+          <dd>Measure a corpus before it is handed off, split it to fit, and make every worker report coverage as a fraction, "read 1,847 of 1,847", instead of the word absorbed. Parallel workers get separate files to write to.</dd>
+        </dl>
+      </article>
+      <article class="tear">
+        <h3>The session that wrote the rule about autostash and then ran it anyway</h3>
+        <dl>
+          <dt>What happened</dt>
+          <dd>The commit script starts by stashing every uncommitted file and reapplying it after a rebase. A session ran it while three agents were mid-write, hours after writing down that doing so is how work gets lost. The reapply conflicted, left conflict markers in a tracked file, and the session kept dispatching work against a tree it believed was clean.</dd>
+          <dt>Why</dt>
+          <dd>The command's output was piped through tail, so the sentence saying the reapply had failed went straight to the floor. Thirteen minutes passed before anyone looked.</dd>
+          <dt>The machine now</dt>
+          <dd>A daily check reads the stash list and reports every entry it cannot prove was already superseded.</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="closer">Prose rules lose to machines. Every rule that matters here has a hook, a gate, or a detector behind it.</p>
+  </div>
+</section>
+
+<!-- THE ROAD. A plain chronology. Its numbers are fixed historical facts, so they
+     are allowed in prose; live counts are not. -->
+<section class="sect" id="road" aria-labelledby="roadh">
+  <header>
+    <h2 id="roadh">How I got here</h2>
+    <p>The road, and the tools I use on it.</p>
+  </header>
+  <div>
+    <h3 id="stackh" style="font-size:20px;margin-bottom:14px">Tech stack</h3>
+    <ul class="stack" aria-labelledby="stackh">
+      <li>Claude Code</li><li>TypeScript</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>Supabase</li><li>Postgres</li><li>Vercel</li><li>Fly.io</li><li>Vapi</li><li>Astro</li><li>Obsidian</li>
+    </ul>
+    <ul class="road">
+      <li><span class="yr">2005</span><span class="what">Born in Honolulu.</span></li>
+      <li><span class="yr">Punahou</span><span class="what">Debate, second in the state. Two self-published books.</span></li>
+      <li><span class="yr">2021 to 2023</span><span class="what">A crypto lending startup with friends. We raised $200k in under an hour and peaked near $10M in deposits. It collapsed.</span></li>
+      <li><span class="yr">2022 to 2023</span><span class="what">BYU–Hawaii. Won a business-idea competition.</span></li>
+      <li><span class="yr">2023 to 2025</span><span class="what">Two-year mission in Cambodia, ending as an assistant to the mission president.</span></li>
+      <li><span class="yr">2026</span><span class="what">Back at BYU–Hawaii. A campus job, and mentoring new missionaries at the MTC.</span></li>
+      <li><span class="yr">Fall 2026</span><span class="what">BYU Marriott in Provo, Pre-Business. Forward Deployed AI Engineer at the AI Foundry @ BYU: I sourced client projects, run a client engagement end to end, and manage its team of two developers. AI Solution Engineer at Visp. Teaching assistant for a Marriott course on applying AI across business functions.</span></li>
+    </ul>
+  </div>
+</section>
+
+</div><!-- /.wrap -->
+</main>
+
+<!-- CONTACT. No form on purpose: a static page cannot send one, and a message
+     that vanishes is worse than no message. -->
+<footer class="navy contact" id="contact" aria-labelledby="contacth">
+  <div class="wrap">
+    <h2 id="contacth">Let's build something that actually works.</h2>
+    <p class="intro">If you have a phone that rings more than you can answer, or an archive nobody can search, that is the shape of problem I take. No form here on purpose. Email is the fastest way to reach me.</p>
+    <ul class="links">
+      <li><a href="mailto:aloha@evannalu.com"><span>Email</span><strong>aloha@evannalu.com</strong></a></li>
+      <li><a href="https://github.com/NaluKicks-808" rel="noopener"><span>GitHub</span><strong>github.com/NaluKicks-808</strong></a></li>
+      <li><a href="https://www.linkedin.com/in/evan-nalu-foster" rel="noopener"><span>LinkedIn</span><strong>linkedin.com/in/evan-nalu-foster</strong></a></li>
+    </ul>
+    <div class="base">
+      <span>Based in Kāneʻohe, Oʻahu. In Provo for the school year.</span>
+      <span><a href="resume.html">Résumé</a> &nbsp; <a href="html/scratch.html">Island Eats</a> &nbsp; © 2026 Evan Foster, hand-written HTML, no framework.</span>
+    </div>
+  </div>
+</footer>
+
 <script>
-/* ---------------------------------------------------------------------------
-   PROGRESSIVE ENHANCEMENT ONLY.
-   With JavaScript off, all five builds render stacked and the prev/next
-   controls stay hidden by CSS, so no control is shown that cannot work and no
-   build is unreachable. This script is what turns the stack into a carousel.
-   The buttons are real <button> elements, so they are keyboard-operable and
-   focusable without any extra handling.
---------------------------------------------------------------------------- */
-(function () {
-  var track = document.querySelector('[data-carousel]');
-  if (!track) return;
-  var slides = Array.prototype.slice.call(track.querySelectorAll('.build'));
-  if (slides.length < 2) return;
-
-  document.documentElement.classList.add('has-js');
-
-  var counter = document.querySelector('[data-counter]');
-  var prev = document.querySelector('[data-prev]');
-  var next = document.querySelector('[data-next]');
-  var i = 0;
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-  function show(n) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-    if (counter) counter.textContent = pad(i + 1) + ' / ' + pad(slides.length);
-  }
-
-  if (prev) prev.addEventListener('click', function () { show(i - 1); });
-  if (next) next.addEventListener('click', function () { show(i + 1); });
-  show(0);
-})();
-
 /* ---------------------------------------------------------------------------
    THE CENSUS UPGRADE.
    The brain measures itself once a night and publishes a small file of counts:
@@ -1172,16 +642,11 @@ a:hover{text-decoration:underline}
    and replaces the baked numbers above with fresher ones.
 
    IT IS AN UPGRADE, NEVER A SOURCE. Every path out of here either writes a real
-   number or leaves the page exactly as the server sent it. There is no loading
-   state, no spinner and no dash: a field that is missing, null, a string, NaN,
-   Infinity or an empty array is simply not applied, and the snapshot baked into
-   the markup stands. That is the whole design. The page must be correct with
-   JavaScript off, on a failed request, behind a blocked domain, and against a
-   future version of the file that renamed something.
+   number or leaves the page exactly as the server sent it. A field that is
+   missing, null, a string, NaN, Infinity or an empty array is not applied, and
+   the baked snapshot stands.
 
-   TRUNCATE, NEVER ROUND. 899,999,999 tokens reads as 899M, not 900M. A rounded
-   count is a number the page made up; a truncated one is a number the page is
-   short about, and only one of those can be wrong in the direction that matters.
+   TRUNCATE, NEVER ROUND. 899,999,999 tokens reads as 899M, not 900M.
 
    ONE EXTERNAL HOST, and it is the brain's own: jarvis.evannalu.com. No
    analytics, no third party, no cookie, no credentials on the request.
@@ -1191,8 +656,6 @@ a:hover{text-decoration:underline}
 
   var SOURCE = 'https://jarvis.evannalu.com/api/census';
 
-  /* A usable number is finite, and it is used truncated. Anything else (a
-     string, a null, a missing key, NaN) comes back null and is never applied. */
   function num(v) {
     return (typeof v === 'number' && isFinite(v)) ? Math.trunc(v) : null;
   }
@@ -1207,7 +670,6 @@ a:hover{text-decoration:underline}
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  /* 900,537,082 -> "900M". Truncated, so the page is never ahead of the brain. */
   function millions(n) {
     return Math.floor(n / 1000000) + 'M';
   }
@@ -1217,9 +679,8 @@ a:hover{text-decoration:underline}
     if (n !== null && n >= 0) set(id, commas(n));
   }
 
-  /* The polyline, rebuilt from the 30-day series. Height is fixed by the viewBox
-     and the vertical scale is the series' own maximum, so the shape is relative
-     and carries no readable magnitude, which is what it is for. */
+  /* The polyline, rebuilt from the 30-day series. The vertical scale is the
+     series' own maximum, so the shape carries no readable magnitude. */
   function sparkline(series, endDate) {
     if (!series || !series.length || series.length < 2) return;
     var line = document.getElementById('c-spark-line');
@@ -1267,15 +728,12 @@ a:hover{text-decoration:underline}
       count('c-commits', vault.commits_30d);
       count('c-answers', drill.answers_yesterday);
 
-      /* The date is the only string this script trusts, and only in one shape. */
       if (typeof c.as_of === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.as_of)) {
         set('c-date', c.as_of);
       }
 
-      /* Both halves or neither: "3 of" with a stale denominator would be a claim
-         the file never made. The denominator is the limbs this machine could
-         judge, so the sentence never accuses another machine's jobs of being
-         late just because their logs are not on the machine that measured. */
+      /* Both halves or neither: a stale denominator would be a claim the file
+         never made. */
       var on = num(limbs.on_schedule);
       var judged = num(limbs.judged);
       if (on !== null && judged !== null && judged > 0 && on >= 0 && on <= judged) {

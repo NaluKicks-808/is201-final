@@ -4,122 +4,424 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shave Ice Rush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --sea:#0b6e7f; --sand:#fdf6ec; --ink:#1f2933; --pink:#ef476f; --sun:#ffd166; --blue:#118ab2; --mint:#06d6a0; }
+  /* Same stand as scratch.html: syrup colors, navy board, shaved-ice background */
+  :root {
+    --ice: #EEF7F8;
+    --ink: #102A43;
+    --strawberry: #E5383B;
+    --lilikoi: #F6B40E;
+    --blue: #1B8FD2;
+    --ti: #2D7D46;
+    --white: #FFFFFF;
+    --paper: #FFFFFF;
+    --muted: #486581;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:"Trebuchet MS", Arial, sans-serif; background: linear-gradient(#bfe9f0, var(--sand) 55%); color: var(--ink); min-height: 100vh; }
-  header { background: var(--sea); color:#fff; padding: 10px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header a { color:#fff; margin-left:16px; font-weight:bold; }
-  h1 { margin:0; font-size: 22px; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 18px; }
-  .hud { display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 14px; }
-  .hud div { background:#fff; border-radius:12px; padding:8px 14px; box-shadow: 0 2px 0 rgba(0,0,0,.08); font-weight:bold; }
-  .stage { display:grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
-  .panel { background:#fff; border-radius: 16px; padding: 16px; box-shadow: 0 3px 0 rgba(0,0,0,.08); }
-  .queue { display:flex; flex-direction:column; gap:10px; min-height: 280px; }
-  .cust { border:2px solid #eee; border-radius:12px; padding:10px 12px; cursor:pointer; position:relative; transition: transform .1s; }
-  .cust:hover { transform: translateX(3px); }
-  .cust.sel { border-color: var(--sea); background:#eef9fb; }
-  .cust .name { font-weight:bold; }
-  .cust .say { font-style: italic; color:#555; font-size: 14px; }
-  .cust .order { font-size: 14px; margin-top: 4px; }
-  .bar { height: 6px; border-radius: 3px; background:#eee; margin-top:6px; overflow:hidden; }
-  .bar i { display:block; height:100%; background: var(--mint); transition: width .2s linear; }
-  .cone-area { display:flex; flex-direction:column; align-items:center; }
-  .cone { position:relative; width: 180px; height: 230px; margin: 6px 0 10px; }
-  .dome { position:absolute; left: 15px; top: 10px; width:150px; height:120px; border-radius: 75px 75px 10px 10px; background:#fff; border:2px solid #e3e3e3; overflow:hidden; display:flex; }
-  .dome span { flex:1; }
-  .dome.small { transform: scale(.75); transform-origin: bottom center; }
-  .dome.large { transform: scale(1.12); transform-origin: bottom center; }
-  .snowcap { position:absolute; left:30px; right:30px; top:14px; height:16px; border-radius:8px; background:#fffaf0; border:2px dashed #e8dcc0; display:none; }
-  .cup { position:absolute; left: 25px; top: 128px; width: 0; height: 0; border-left: 65px solid transparent; border-right: 65px solid transparent; border-top: 100px solid #f4e4c1; }
-  .extras { font-size: 13px; color:#555; min-height: 18px; text-align:center; }
-  .btns { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin: 6px 0; }
-  button { font: inherit; border:0; border-radius: 10px; padding: 8px 12px; cursor:pointer; font-weight:bold; background:#eef2f5; color: var(--ink); }
-  button:hover { filter: brightness(.95); }
-  button.on { outline: 3px solid var(--sea); }
-  button.go { background: var(--sea); color:#fff; padding: 10px 18px; }
-  button.trash { background:#fde2e7; }
-  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color:#777; margin-top: 8px; }
-  #toast { min-height: 24px; font-weight:bold; text-align:center; margin-top: 8px; }
-  .overlay { position: fixed; inset:0; background: rgba(11,110,127,.88); display:flex; align-items:center; justify-content:center; padding: 20px; z-index: 5; }
-  .overlay .box { background:#fff; border-radius:18px; padding: 26px; max-width: 520px; text-align:center; }
-  .overlay h2 { color: var(--sea); margin-top:0; }
-  .hidden { display:none; }
-  kbd { background:#eee; border-radius:4px; padding:1px 5px; font-size: 13px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--ice);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 80%, rgba(255,255,255,.7) 0 1.5px, transparent 2.5px);
+    background-size: 46px 46px, 31px 31px;
+    color: var(--ink);
+    font-family: "Karla", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .sign { font-family: "Shrikhand", Georgia, serif; font-weight: 400; line-height: 1.05; }
+  a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+  a:hover { color: var(--strawberry); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .dark :focus-visible, #counter :focus-visible, .board :focus-visible { outline-color: var(--lilikoi); }
+  kbd {
+    font-family: inherit; font-weight: 800; font-size: .78em;
+    display: inline-block; min-width: 1.6em; padding: 0 .35em; text-align: center;
+    border: 2px solid currentColor; border-radius: 5px; line-height: 1.35;
+  }
+  .hidden { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Counter bar + awning ---------- */
+  #counter {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding: 12px 28px; background: var(--ink); position: relative; z-index: 3;
+  }
+  #counter .sign { font-size: 26px; color: var(--lilikoi); margin: 0 auto 0 0; }
+  #counter nav { display: flex; gap: 22px; }
+  #counter nav a { color: var(--white); text-decoration: none; font-size: 16px; }
+  #counter nav a:hover { color: var(--lilikoi); }
+  #awning {
+    position: relative; height: 22px; z-index: 2;
+    background: linear-gradient(90deg, var(--strawberry) 0 33.33%, var(--lilikoi) 33.33% 66.66%, var(--blue) 66.66%);
+  }
+  #awning svg { position: absolute; top: 22px; left: 0; width: 100%; height: 46px; display: block; pointer-events: none; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 34px 28px 48px; }
+
+  /* ---------- Menu-board HUD ---------- */
+  .board {
+    background: var(--ink); color: var(--white);
+    border-radius: 6px; box-shadow: 8px 8px 0 var(--blue);
+  }
+  .hud {
+    display: grid; grid-template-columns: auto 1fr repeat(3, auto); align-items: center;
+    gap: 8px 34px; padding: 14px 30px; margin-bottom: 30px;
+  }
+  .hud .stat { display: flex; flex-direction: column; }
+  .hud .k { font-size: 14px; color: #BCCCDC; font-weight: 600; }
+  .hud .v { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hud .v.cash { color: var(--lilikoi); }
+  .hud .clock { display: flex; align-items: baseline; gap: 10px; }
+  .hud .clock .v { font-family: "Shrikhand", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1; color: var(--lilikoi); }
+  .hud .clock.late .v { color: #FF6B6E; }
+  .hud .timebar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; align-self: center; }
+  .hud .timebar i { display: block; height: 100%; background: var(--lilikoi); transition: width 1s linear; }
+  .hud .clock.late + .timebar i { background: var(--strawberry); }
+
+  /* ---------- Stage ---------- */
+  .stage { display: grid; grid-template-columns: 330px 1fr; gap: 34px; align-items: start; }
+  .stage > *, .station > * { min-width: 0; }
+  h2.sign { font-size: 30px; margin: 0 0 4px; color: var(--ink); }
+  .hint { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+
+  /* Ticket rail: paper order tickets with notched sides */
+  .rail { display: flex; flex-direction: column; gap: 16px; min-height: 200px; }
+  .ticket {
+    all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer;
+    position: relative; padding: 16px 22px 14px;
+    background:
+      radial-gradient(circle at 0 50%, var(--ice) 0 11px, transparent 12px),
+      radial-gradient(circle at 100% 50%, var(--ice) 0 11px, transparent 12px),
+      var(--paper);
+    border-top: 3px dashed var(--ink); border-bottom: 3px dashed var(--ink);
+    box-shadow: 0 0 0 transparent;
+    transition: transform .15s, box-shadow .15s;
+    color: var(--ink); font: inherit;
+  }
+  .ticket:hover { transform: translateX(3px); }
+  .ticket.sel {
+    background:
+      radial-gradient(circle at 0 50%, var(--ice) 0 11px, transparent 12px),
+      radial-gradient(circle at 100% 50%, var(--ice) 0 11px, transparent 12px),
+      #FFF3CF;
+    box-shadow: 6px 6px 0 var(--strawberry);
+    transform: translateX(6px);
+  }
+  .ticket:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .t-name { font-weight: 800; font-size: 18px; }
+  .t-no { white-space: nowrap; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t-say { font-style: italic; color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+  .t-size { font-family: "Shrikhand", Georgia, serif; font-size: 20px; margin-bottom: 4px; }
+  .t-size small { font-family: "Karla", sans-serif; font-weight: 600; font-size: 14px; color: var(--muted); margin-left: 6px; }
+  .t-syr { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .t-syr li { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; }
+  .t-syr .n {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-content: center;
+    font-size: 12px; font-weight: 800; border: 2px solid var(--ink); flex-shrink: 0;
+  }
+  .t-top { margin: 6px 0 0; font-size: 15px; }
+  .t-top b { font-weight: 800; }
+  .meter { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .meter .bar { flex: 1; height: 10px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--white); }
+  .meter .bar i { display: block; height: 100%; transition: width 1s linear, background-color .3s; }
+  .meter .secs { font-size: 14px; font-weight: 800; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+  .empty-line { color: var(--muted); font-style: italic; padding: 20px 4px; margin: 0; }
+
+  /* ---------- Prep station ---------- */
+  .station {
+    background: var(--white); border: 3px solid var(--ink); border-radius: 6px;
+    box-shadow: 8px 8px 0 var(--ink);
+    display: grid; grid-template-columns: 260px 1fr; gap: 10px 30px; padding: 26px 30px 28px;
+  }
+  .cone-col { display: flex; flex-direction: column; align-items: center; position: relative; }
+  .for { font-size: 15px; color: var(--muted); text-align: center; min-height: 22px; margin: 0; }
+  .for b { color: var(--ink); }
+  .cone-box { position: relative; width: 240px; height: 280px; }
+  .cone-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  #coneSize { transform-box: view-box; transform-origin: 120px 272px; transition: transform .2s ease-out; }
+  .cone-box.nosize #iceDome { stroke-dasharray: 7 6; fill: none; }
+  .cone-box.nosize #cup { opacity: .35; }
+  .cone-box.nosize #domeLine { display: none; }
+  .flavor-note { font-size: 14px; color: var(--muted); text-align: center; min-height: 20px; margin: 4px 0 0; }
+
+  /* the reaction bubble: what the customer says back */
+  #toast {
+    min-height: 54px; width: 100%; margin: 0 0 6px; display: flex; align-items: center; justify-content: center;
+    text-align: center; font-weight: 800; font-size: 16px;
+  }
+  #toast span {
+    display: inline-block; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--ink);
+    background: var(--white); position: relative;
+  }
+  #toast span::after {
+    content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; margin-left: -7px;
+    background: inherit; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg);
+  }
+  #toast.good span { background: #DFF3E5; }
+  #toast.half span { background: #FFF3CF; }
+  #toast.bad span  { background: #FDE2E3; }
+
+  /* the one motion moment: the finished cone is handed out the window */
+  .handoff { position: absolute; inset: 0; pointer-events: none; animation: handoff .7s cubic-bezier(.3,.7,.4,1) forwards; }
+  .handoff svg { width: 100%; height: 100%; overflow: visible; }
+  .stamp {
+    position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%) rotate(-10deg);
+    font-family: "Shrikhand", Georgia, serif; font-size: 30px; white-space: nowrap;
+    padding: 2px 14px; border: 3px solid currentColor; border-radius: 8px; background: var(--white);
+  }
+  @keyframes handoff {
+    0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+    25%  { transform: translate(0, -18px) rotate(-3deg); opacity: 1; }
+    100% { transform: translate(-160px, -90px) rotate(-14deg) scale(.7); opacity: 0; }
+  }
+  .cone-box.fresh svg { animation: pop .25s ease-out; }
+  @keyframes pop { from { transform: scale(.92); opacity: .3; } to { transform: none; opacity: 1; } }
+
+  /* controls */
+  .controls { display: flex; flex-direction: column; gap: 16px; }
+  .group h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+  .group h3 span { font-weight: 400; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .key {
+    font: inherit; font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 6px 12px 6px 6px; background: var(--white);
+    border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .key:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .key .cap {
+    display: grid; place-content: center; width: 30px; height: 30px; border-radius: 6px;
+    font-weight: 800; font-size: 14px; background: var(--ice); border: 2px solid var(--ink); flex-shrink: 0;
+  }
+  .key .price { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .key[aria-pressed="true"] { background: #FFF3CF; box-shadow: 3px 3px 0 var(--strawberry); }
+  .key[aria-pressed="true"] .cap { background: var(--ink); color: var(--lilikoi); }
+  #sizes { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+  .size-key .price { display: none; }
+  .syr-key .cap { color: var(--ink); position: relative; }
+  .syr-key .order {
+    position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--ink); color: var(--lilikoi); font-size: 12px; display: grid; place-content: center;
+    border: 2px solid var(--white);
+  }
+  .syr-key[aria-pressed="true"] .cap { background: var(--c); color: inherit; }
+  .syr-key[aria-pressed="true"] .cap.dark { color: var(--white); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .btn {
+    font: inherit; font-weight: 800; cursor: pointer; border: 3px solid var(--ink); border-radius: 999px;
+    padding: 12px 22px; display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 4px 4px 0 var(--ink); transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.go { background: var(--strawberry); color: var(--white); font-size: 19px; flex: 1; justify-content: center; }
+  .btn.go:hover { background: #C92A2D; }
+  .btn.plain { background: var(--white); color: var(--ink); font-size: 16px; }
+  .btn.plain:hover { background: var(--ice); }
+
+  /* ---------- Start and end-of-day board ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 10; padding: 20px; overflow: auto;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(16, 42, 67, .55); backdrop-filter: blur(3px);
+  }
+  .overlay .board { max-width: 560px; width: 100%; padding: 36px 40px; box-shadow: 10px 10px 0 var(--strawberry); }
+  .overlay h2 { font-size: clamp(34px, 6vw, 48px); margin: 0 0 14px; color: var(--lilikoi); transform: rotate(-2deg); transform-origin: left; }
+  .overlay p { margin: 0 0 12px; }
+  .overlay .keys { color: #BCCCDC; font-size: 15px; line-height: 1.9; margin-top: 18px; }
+  .overlay .keys kbd { color: var(--white); }
+  .overlay .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .overlay .btn.go { flex: 0 1 auto; }
+  .overlay .btn.plain { background: transparent; color: var(--white); border-color: var(--white); box-shadow: 4px 4px 0 var(--blue); }
+  .overlay .btn.plain:hover { background: rgba(255,255,255,.1); }
+  .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 8px; }
+  .tally div { border-top: 3px solid var(--lilikoi); padding-top: 6px; }
+  .tally .k { font-size: 14px; color: #BCCCDC; display: block; }
+  .tally .v { font-family: "Shrikhand", Georgia, serif; font-size: 28px; }
+  .newbest { color: var(--lilikoi); font-weight: 800; }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 980px) {
+    .stage { grid-template-columns: 1fr; gap: 26px; }
+    .rail { flex-direction: row; overflow-x: auto; padding: 4px 4px 16px; scroll-snap-type: x mandatory; min-height: 0; }
+    .ticket { flex: 0 0 270px; scroll-snap-align: start; }
+    .ticket:hover, .ticket.sel { transform: translateY(-3px); }
+    .empty-line { padding: 12px 4px; }
+  }
+  @media (max-width: 720px) {
+    #counter { padding: 10px 18px; gap: 6px 18px; }
+    #counter .sign { font-size: 22px; width: 100%; }
+    .wrap { padding: 26px 16px 40px; }
+    .hud { grid-template-columns: repeat(3, 1fr); gap: 10px 14px; padding: 14px 18px; }
+    .hud .clockcell { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+    .hud .clock .v { font-size: 36px; }
+    .hud .v { font-size: 20px; }
+    .hud .k { font-size: 13px; }
+    .hud .day { display: none; }
+    .station { grid-template-columns: 1fr; padding: 20px 16px 22px; box-shadow: 6px 6px 0 var(--ink); }
+    .cone-box { width: 170px; height: 198px; }
+    #toast { position: absolute; top: -6px; left: 0; right: 0; min-height: 0; z-index: 2; font-size: 15px; }
+    .cone-box { margin-top: 34px; }
+    .controls { gap: 14px; }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #tops { grid-template-columns: 1fr; }
+    .size-key .price { display: none; }
+    .key { padding: 5px 8px 5px 5px; gap: 7px; }
+    .actions .btn { padding: 12px 16px; }
+    .key { font-size: 14px; }
+    .overlay .board { padding: 28px 22px; }
+    .tally .v { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>🍧 Shave Ice Rush</h1>
-  <nav><a href="scratch.html">Back to Island Eats</a><a href="../index.html">Home</a></nav>
+
+<header id="counter">
+  <h1 class="sign">Shave Ice Rush</h1>
+  <nav aria-label="Site">
+    <a href="scratch.html">Back to Island Eats</a>
+    <a href="../index.html">Home</a>
+  </nav>
 </header>
-
-<div class="wrap">
-  <div class="hud">
-    <div>Day <span id="day">1</span></div>
-    <div>Time <span id="time">60</span>s</div>
-    <div>Cash $<span id="cash">0.00</span></div>
-    <div>Served <span id="served">0</span></div>
-    <div>Best day $<span id="best">0.00</span></div>
-  </div>
-
-  <div class="stage">
-    <div class="panel">
-      <strong>Line at the window</strong> <span style="color:#777;font-size:14px">(click a customer to serve them)</span>
-      <div class="queue" id="queue"></div>
-    </div>
-
-    <div class="panel cone-area">
-      <strong>Your cone</strong>
-      <div id="toast"></div>
-      <div class="cone">
-        <div class="dome" id="dome"></div>
-        <div class="snowcap" id="snowcap"></div>
-        <div class="cup"></div>
-      </div>
-      <div class="extras" id="extras"></div>
-
-      <div class="label">Size</div>
-      <div class="btns" id="sizes"></div>
-      <div class="label">Syrups (up to 3, in order)</div>
-      <div class="btns" id="syrups"></div>
-      <div class="label">Toppings</div>
-      <div class="btns" id="tops"></div>
-      <div class="btns">
-        <button class="trash" id="trash">Start over</button>
-        <button class="go" id="serve">Serve it!</button>
-      </div>
-    </div>
-  </div>
+<div id="awning" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path fill="#E5383B" d="M0 0H400V18C392 18 388 46 378 46S366 20 356 20 346 34 336 34 326 18 300 18 268 52 254 52 242 22 220 22 196 40 184 40 172 18 150 18 128 30 118 30 104 18 80 18 62 44 50 44 36 18 20 18 4 26 0 26Z"/>
+    <path fill="#F6B40E" d="M400 0H800V18C790 18 780 56 766 56S748 20 736 20 714 30 700 30 684 18 664 18 640 40 628 40 612 18 590 18 568 48 556 48 540 20 520 20 500 32 488 32 470 18 448 18 428 38 416 38 404 18 400 18Z"/>
+    <path fill="#1B8FD2" d="M800 0H1200V26C1192 26 1186 18 1176 18 1160 18 1152 46 1140 46S1122 18 1106 18 1084 34 1072 34 1058 18 1040 18 1016 54 1002 54 986 20 968 20 948 32 936 32 920 18 900 18 878 44 866 44 852 18 832 18 816 28 806 28 800 18 800 18Z"/>
+  </svg>
 </div>
 
+<main class="wrap">
+  <section class="board hud dark" aria-label="Today at the stand">
+    <div class="stat day"><span class="k">Day</span><span class="v" id="day">1</span></div>
+    <div class="clockcell">
+      <div class="clock" id="clock"><span class="v" id="time">60</span><span class="k">seconds left</span></div>
+      <div class="timebar" aria-hidden="true"><i id="timebar" style="width:100%"></i></div>
+    </div>
+    <div class="stat"><span class="k">Cash jar</span><span class="v cash">$<span id="cash">0.00</span></span></div>
+    <div class="stat"><span class="k">Perfect cones</span><span class="v" id="served">0</span></div>
+    <div class="stat"><span class="k">Best day</span><span class="v">$<span id="best">0.00</span></span></div>
+  </section>
+
+  <div class="stage">
+    <section aria-labelledby="lineHead">
+      <h2 class="sign" id="lineHead">The line</h2>
+      <p class="hint">Pick a ticket to work on. The bar is how long they'll wait.</p>
+      <div class="rail" id="queue"></div>
+    </section>
+
+    <section class="station" aria-labelledby="coneHead">
+      <div class="cone-col">
+        <h2 class="sr" id="coneHead">Your cone</h2>
+        <div id="toast" aria-live="polite"></div>
+        <div class="cone-box nosize" id="coneBox">
+          <svg viewBox="0 0 240 280" role="img" aria-label="The cone you are building" id="coneSvg">
+            <defs>
+              <clipPath id="domeClip"><path d="M50 160 C50 98 84 64 120 64 C156 64 190 98 190 160 Z"/></clipPath>
+              <pattern id="icePat" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="4" r="1.5" fill="#fff" opacity=".6"/>
+                <circle cx="9" cy="9" r="1.1" fill="#fff" opacity=".5"/>
+              </pattern>
+            </defs>
+            <g id="coneSize">
+              <!-- dome of shaved ice, syrup bands clipped into it -->
+              <path id="iceDome" d="M50 160 C50 98 84 64 120 64 C156 64 190 98 190 160 Z" fill="#F7FBFC" stroke="#102A43" stroke-width="3"/>
+              <g clip-path="url(#domeClip)">
+                <g id="bands"></g>
+                <rect x="40" y="40" width="160" height="130" fill="url(#icePat)"/>
+              </g>
+              <path d="M50 160 C50 98 84 64 120 64 C156 64 190 98 190 160 Z" fill="none" stroke="#102A43" stroke-width="3" id="domeLine"/>
+              <!-- snow cap of condensed milk -->
+              <path id="tSnowcap" class="hidden" d="M78 98 C96 74 118 64 140 70 C160 76 172 88 176 100 C164 96 156 106 146 101 C136 96 130 110 118 103 C106 96 98 110 90 104 C84 100 82 106 78 98Z" fill="#FFF8EC" stroke="#102A43" stroke-width="2"/>
+              <!-- mochi balls on top -->
+              <g id="tMochi" class="hidden" stroke="#102A43" stroke-width="2">
+                <circle cx="101" cy="72" r="9" fill="#FFD6E0"/>
+                <circle cx="120" cy="64" r="9" fill="#FFFFFF"/>
+                <circle cx="139" cy="72" r="9" fill="#CDEBC4"/>
+              </g>
+              <!-- paper cup -->
+              <g id="cup">
+                <path d="M44 160 H196 L176 272 H64 Z" fill="#FFFFFF" stroke="#102A43" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M47 178 H193 L190 194 H50 Z" fill="#E5383B"/>
+                <path d="M88 200 L94 268 M120 200 V268 M152 200 L146 268" stroke="#102A43" stroke-width="1.5" opacity=".25"/>
+                <path d="M44 160 H196 L176 272 H64 Z" fill="none" stroke="#102A43" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+              <!-- ice cream bottom peeks out at the rim -->
+              <g id="tIcecream" class="hidden">
+                <ellipse cx="120" cy="161" rx="82" ry="9" fill="#FFE3A8" stroke="#102A43" stroke-width="2.5"/>
+              </g>
+              <!-- azuki beans at the base -->
+              <g id="tAzuki" class="hidden" fill="#6B1E26">
+                <ellipse cx="70" cy="152" rx="5" ry="3.5"/><ellipse cx="82" cy="155" rx="5" ry="3.5"/>
+                <ellipse cx="94" cy="151" rx="5" ry="3.5"/><ellipse cx="106" cy="155" rx="5" ry="3.5"/>
+                <ellipse cx="118" cy="152" rx="5" ry="3.5"/><ellipse cx="130" cy="155" rx="5" ry="3.5"/>
+                <ellipse cx="142" cy="151" rx="5" ry="3.5"/><ellipse cx="154" cy="155" rx="5" ry="3.5"/>
+                <ellipse cx="166" cy="152" rx="5" ry="3.5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="flavor-note" id="extras">Pick a size to start.</p>
+        <p class="for" id="forWho"></p>
+      </div>
+
+      <div class="controls">
+        <div class="group">
+          <h3>Size <span>(1–3)</span></h3>
+          <div class="row" id="sizes"></div>
+        </div>
+        <div class="group">
+          <h3>Syrups <span>(up to 3, in the order they asked)</span></h3>
+          <div class="row" id="syrups"></div>
+        </div>
+        <div class="group">
+          <h3>Toppings</h3>
+          <div class="row" id="tops"></div>
+        </div>
+        <div class="actions">
+          <button class="btn plain" id="trash">Start over <kbd>⌫</kbd></button>
+          <button class="btn go" id="serve">Serve it <kbd>Enter</kbd></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
 <div class="overlay" id="overlay">
-  <div class="box" id="box">
-    <h2>Shave Ice Rush</h2>
-    <p>You run a shave ice stand on the North Shore. Customers line up with orders. Pick a customer, build the exact cone (size, syrups in order, toppings), and serve it before their patience runs out.</p>
-    <p>Exact orders pay full price plus a tip. Faster service, bigger tip. Each day gets busier.</p>
-    <p style="font-size:14px;color:#666">Keys: <kbd>1</kbd>–<kbd>3</kbd> size · <kbd>Q</kbd>–<kbd>U</kbd> syrups · <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> toppings · <kbd>Enter</kbd> serve · <kbd>Backspace</kbd> start over</p>
-    <button class="go" id="start">Open the stand</button>
+  <div class="board dark" id="box" role="dialog" aria-modal="true" aria-labelledby="boxHead">
+    <h2 class="sign" id="boxHead">Shave Ice Rush</h2>
+    <p>You run a shave ice stand on the North Shore. Customers line up with orders. Pick a ticket, build the exact cone (size, syrups in order, toppings) and serve it before they give up.</p>
+    <p>An exact order pays full price plus a tip, and faster service means a bigger tip. Right syrups in the wrong order pay half. Each day gets busier.</p>
+    <p class="keys">Keys: <kbd>1</kbd>–<kbd>3</kbd> size, <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> syrups, <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> toppings, <kbd>Enter</kbd> serve, <kbd>Backspace</kbd> start over</p>
+    <div class="btns"><button class="btn go" id="start">Open the stand</button></div>
   </div>
 </div>
 
 <script>
 // ---------- Menu ----------
 const SIZES = [
-  { id: "small",  label: "Small",  price: 4.0 },
-  { id: "medium", label: "Medium", price: 5.5 },
-  { id: "large",  label: "Large",  price: 7.0 },
+  { id: "small",  label: "Small",  price: 4.0, scale: .82 },
+  { id: "medium", label: "Medium", price: 5.5, scale: .93 },
+  { id: "large",  label: "Large",  price: 7.0, scale: 1.04 },
 ];
 const SYRUPS = [
-  { id: "strawberry", label: "Strawberry", color: "#ef476f" },
-  { id: "pineapple",  label: "Pineapple",  color: "#ffd166" },
-  { id: "blue",       label: "Blue rasp",  color: "#118ab2" },
-  { id: "coconut",    label: "Coconut",    color: "#f5f1e6" },
-  { id: "lilikoi",    label: "Lilikoʻi",   color: "#f8961e" },
-  { id: "lihing",     label: "Li hing",    color: "#d62f7a" },
-  { id: "melon",      label: "Melon",      color: "#80ed99" },
+  { id: "strawberry", label: "Strawberry", color: "#E5383B", dark: true },
+  { id: "pineapple",  label: "Pineapple",  color: "#FFE066" },
+  { id: "blue",       label: "Blue rasp",  color: "#1B8FD2", dark: true },
+  { id: "coconut",    label: "Coconut",    color: "#F3E6CC" },
+  { id: "lilikoi",    label: "Lilikoʻi",   color: "#F6B40E" },
+  { id: "lihing",     label: "Li hing",    color: "#C2185B", dark: true },
+  { id: "melon",      label: "Melon",      color: "#7BD389" },
 ];
 const TOPS = [
   { id: "icecream", label: "Ice cream bottom", price: 1.0 },
@@ -141,6 +443,9 @@ const SAD   = ["Ehh… not what I said.", "Brah, wrong one.", "Auwe…", "I said
 let state, timerId, spawnId;
 const $ = id => document.getElementById(id);
 const best = () => parseFloat(localStorage.getItem("sir-best") || "0");
+const syr = id => SYRUPS.find(x => x.id === id);
+const top_ = id => TOPS.find(x => x.id === id);
+const size_ = id => SIZES.find(x => x.id === id);
 
 function fresh(day = 1, cash = 0, served = 0) {
   return { day, time: 60, cash, served, queue: [], nextId: 1, selected: null, build: { size: null, syrups: [], tops: [] }, running: false };
@@ -155,14 +460,8 @@ function makeOrder(day) {
   const tops = TOPS.filter(() => Math.random() < (day >= 3 ? 0.35 : 0.2)).map(t => t.id);
   return { size: rand(SIZES).id, syrups, tops };
 }
-function orderText(o) {
-  const s = SIZES.find(x => x.id === o.size).label;
-  const sy = o.syrups.map(id => SYRUPS.find(x => x.id === id).label).join(" → ");
-  const tp = o.tops.length ? " + " + o.tops.map(id => TOPS.find(x => x.id === id).label).join(", ") : "";
-  return `<b>${s}</b>: ${sy}${tp}`;
-}
 function orderPrice(o) {
-  return SIZES.find(x => x.id === o.size).price + o.tops.reduce((a, id) => a + TOPS.find(x => x.id === id).price, 0);
+  return size_(o.size).price + o.tops.reduce((a, id) => a + top_(id).price, 0);
 }
 
 function spawn() {
@@ -179,7 +478,7 @@ function addSyrup(id) {
   const s = state.build.syrups;
   if (s.includes(id)) state.build.syrups = s.filter(x => x !== id);
   else if (s.length < 3) s.push(id);
-  else toast("Max 3 syrups!", "#c2410c");
+  else toast("Max 3 syrups!", "half");
   beep(620); render();
 }
 function toggleTop(id) {
@@ -190,32 +489,60 @@ function toggleTop(id) {
 function clearBuild() { state.build = { size: null, syrups: [], tops: [] }; render(); }
 
 function serve() {
+  if (!state.running) return;
   const c = state.queue.find(q => q.id === state.selected);
-  if (!c) return toast("Pick a customer first.", "#c2410c");
+  if (!c) return toast("Pick a ticket first.", "half");
   const b = state.build, o = c.order;
-  if (!b.size) return toast("Pick a size first.", "#c2410c");
+  if (!b.size) return toast("Pick a size first.", "half");
   const exact = b.size === o.size && b.syrups.join() === o.syrups.join() &&
                 [...b.tops].sort().join() === [...o.tops].sort().join();
   const sameSet = b.syrups.length === o.syrups.length && b.syrups.every(x => o.syrups.includes(x));
-  let earned = 0, msg;
+  let earned = 0, msg, kind;
   if (exact) {
     const tip = orderPrice(o) * 0.35 * (c.left / c.patience);
     earned = orderPrice(o) + tip;
-    msg = `${rand(HAPPY)} +$${earned.toFixed(2)} (tip $${tip.toFixed(2)})`;
+    msg = `${rand(HAPPY)} +$${earned.toFixed(2)} (tip $${tip.toFixed(2)})`; kind = "good";
     beep(880, .12); setTimeout(() => beep(1175, .12), 120);
   } else if (b.size === o.size && sameSet) {
     earned = orderPrice(o) * 0.5;
-    msg = `"Syrups in the wrong order, but ok." +$${earned.toFixed(2)}`;
+    msg = `"Syrups in the wrong order, but ok." +$${earned.toFixed(2)}`; kind = "half";
     beep(440);
   } else {
-    msg = `${rand(SAD)} No pay.`;
+    msg = `${rand(SAD)} No pay.`; kind = "bad";
     beep(200, .25);
   }
+  handoff(kind === "bad" ? "No pay" : `+$${earned.toFixed(2)}`, kind);
   state.cash += earned; state.served += exact ? 1 : 0;
   state.queue = state.queue.filter(q => q.id !== c.id);
   state.selected = state.queue[0]?.id ?? null;
   clearBuild();
-  toast(msg, exact ? "#0b6e7f" : "#c2410c");
+  toast(msg, kind);
+}
+
+// The finished cone lifts off the counter and out the window with its stamp.
+function handoff(label, kind) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("coneBox");
+  const ghost = document.createElement("div");
+  ghost.className = "handoff";
+  ghost.setAttribute("aria-hidden", "true");
+  const svg = $("coneSvg").cloneNode(true);
+  svg.removeAttribute("id"); svg.removeAttribute("role");
+  // keep clip-path and pattern working on the clone by renaming ids
+  svg.querySelectorAll("[id]").forEach(el => el.id = "g-" + el.id);
+  const g = svg.querySelector("#g-coneSize");
+  g.style.transformBox = "view-box"; g.style.transformOrigin = "120px 272px";
+  svg.querySelectorAll("[clip-path]").forEach(el => el.setAttribute("clip-path", "url(#g-domeClip)"));
+  svg.querySelectorAll("rect[fill^='url']").forEach(el => el.setAttribute("fill", "url(#g-icePat)"));
+  ghost.appendChild(svg);
+  const stamp = document.createElement("span");
+  stamp.className = "stamp";
+  stamp.textContent = label;
+  stamp.style.color = kind === "good" ? "var(--ti)" : kind === "half" ? "#B7791F" : "var(--strawberry)";
+  ghost.appendChild(stamp);
+  box.appendChild(ghost);
+  ghost.addEventListener("animationend", () => ghost.remove());
+  box.classList.remove("fresh"); void box.offsetWidth; box.classList.add("fresh");
 }
 
 // ---------- Clock ----------
@@ -223,7 +550,7 @@ function tick() {
   state.time--;
   state.queue.forEach(q => q.left--);
   const gone = state.queue.filter(q => q.left <= 0);
-  if (gone.length) { toast(`${gone[0].name} gave up and left.`, "#c2410c"); beep(180, .2); }
+  if (gone.length) { toast(`${gone[0].name} gave up and left.`, "bad"); beep(180, .2); }
   state.queue = state.queue.filter(q => q.left > 0);
   if (!state.queue.find(q => q.id === state.selected)) state.selected = state.queue[0]?.id ?? null;
   if (state.time <= 0) return endDay();
@@ -238,6 +565,7 @@ function startDay() {
   timerId = setInterval(tick, 1000);
   spawnId = setInterval(spawn, Math.max(2500, 6000 - state.day * 800));
   render();
+  $("serve").focus({ preventScroll: true });
 }
 
 function endDay() {
@@ -245,52 +573,148 @@ function endDay() {
   clearInterval(timerId); clearInterval(spawnId);
   const newBest = state.cash > best();
   if (newBest) localStorage.setItem("sir-best", state.cash.toFixed(2));
+  render();
   $("box").innerHTML = `
-    <h2>Day ${state.day} closed 🌅</h2>
-    <p>Cash in the jar: <b>$${state.cash.toFixed(2)}</b> · Perfect cones: <b>${state.served}</b></p>
-    <p>${newBest ? "New best! " : ""}Best ever: $${best().toFixed(2)}</p>
-    <p>Day ${state.day + 1} will be busier and customers less patient.</p>
-    <button class="go" id="next">Open day ${state.day + 1}</button>
-    <button id="restart">Start over at day 1</button>`;
+    <h2 class="sign" id="boxHead">Day ${state.day} is closed</h2>
+    <div class="tally">
+      <div><span class="k">Cash jar</span><span class="v">$${state.cash.toFixed(2)}</span></div>
+      <div><span class="k">Perfect cones</span><span class="v">${state.served}</span></div>
+      <div><span class="k">Best day</span><span class="v">$${best().toFixed(2)}</span></div>
+    </div>
+    <p>${newBest ? `<span class="newbest">New best day.</span> ` : ""}Day ${state.day + 1} will be busier, and customers won't wait as long.</p>
+    <div class="btns">
+      <button class="btn go" id="next">Open day ${state.day + 1}</button>
+      <button class="btn plain" id="restart">Start over at day 1</button>
+    </div>`;
   $("overlay").classList.remove("hidden");
   $("next").onclick = () => { state = fresh(state.day + 1, state.cash, state.served); startDay(); };
   $("restart").onclick = () => { state = fresh(); startDay(); };
+  $("next").focus();
+}
+
+// ---------- Controls (built once, so keyboard focus survives each tick) ----------
+function key(cap, label, extra, cls) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "key " + cls; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="cap">${cap}</span><span>${label}</span>${extra ? `<span class="price">${extra}</span>` : ""}`;
+  return b;
+}
+function buildControls() {
+  SIZES.forEach((s, i) => {
+    const b = key(i + 1, s.label, "$" + s.price.toFixed(2), "size-key");
+    b.dataset.s = s.id; b.onclick = () => pickSize(s.id); $("sizes").appendChild(b);
+  });
+  SYRUPS.forEach((s, i) => {
+    const b = key(SYRUP_KEYS[i].toUpperCase(), s.label, "", "syr-key");
+    b.style.setProperty("--c", s.color);
+    const cap = b.querySelector(".cap");
+    if (s.dark) cap.classList.add("dark");
+    cap.style.boxShadow = `inset 0 -8px 0 ${s.color}`;
+    b.dataset.y = s.id; b.onclick = () => addSyrup(s.id); $("syrups").appendChild(b);
+  });
+  TOPS.forEach((t, i) => {
+    const b = key(TOP_KEYS[i].toUpperCase(), t.label, "+$" + t.price.toFixed(2), "top-key");
+    b.dataset.t = t.id; b.onclick = () => toggleTop(t.id); $("tops").appendChild(b);
+  });
 }
 
 // ---------- Rendering ----------
+function patienceColor(f) { return f < .33 ? "#E5383B" : f < .6 ? "#F6B40E" : "#2D7D46"; }
+
+function ticketHTML(q) {
+  const o = q.order, s = size_(o.size);
+  const syrups = o.syrups.map((id, i) => {
+    const y = syr(id);
+    return `<li><span class="n" style="background:${y.color};color:${y.dark ? "#fff" : "#102A43"}">${i + 1}</span>${y.label}</li>`;
+  }).join("");
+  const tops = o.tops.length ? `<p class="t-top"><b>Add:</b> ${o.tops.map(id => top_(id).label).join(", ")}</p>` : "";
+  return `
+    <div class="t-head"><span class="t-name">${q.name}</span><span class="t-no">#${q.id} · $${orderPrice(o).toFixed(2)}</span></div>
+    <p class="t-say">“${q.say}”</p>
+    <div class="t-size">${s.label}</div>
+    <ol class="t-syr">${syrups}</ol>
+    ${tops}
+    <div class="meter"><span class="bar"><i></i></span><span class="secs"></span></div>`;
+}
+
+function renderQueue() {
+  const rail = $("queue");
+  const ids = new Set(state.queue.map(q => String(q.id)));
+  rail.querySelectorAll(".ticket").forEach(el => { if (!ids.has(el.dataset.id)) el.remove(); });
+  rail.querySelector(".empty-line")?.remove();
+  state.queue.forEach(q => {
+    let el = rail.querySelector(`.ticket[data-id="${q.id}"]`);
+    if (!el) {
+      el = document.createElement("button");
+      el.type = "button"; el.className = "ticket"; el.dataset.id = q.id;
+      el.innerHTML = ticketHTML(q);
+      el.onclick = () => { state.selected = q.id; render(); };
+      rail.appendChild(el);
+    }
+    const f = q.left / q.patience;
+    const sel = q.id === state.selected;
+    el.classList.toggle("sel", sel);
+    el.setAttribute("aria-pressed", sel);
+    el.setAttribute("aria-label", `${q.name}, ticket ${q.id}, ${q.left} seconds of patience left`);
+    const bar = el.querySelector(".bar i");
+    bar.style.width = (f * 100) + "%";
+    bar.style.backgroundColor = patienceColor(f);
+    el.querySelector(".secs").textContent = q.left + "s";
+  });
+  if (!state.queue.length) {
+    rail.insertAdjacentHTML("beforeend", `<p class="empty-line">${state.running ? "Nobody in line yet. Someone's walking up." : "The stand is closed."}</p>`);
+  }
+}
+
+function renderCone() {
+  const b = state.build;
+  const box = $("coneBox");
+  box.classList.toggle("nosize", !b.size);
+  $("coneSize").style.transform = `scale(${b.size ? size_(b.size).scale : .93})`;
+  const n = b.syrups.length, x0 = 50, w = 140;
+  $("bands").innerHTML = b.syrups.map((id, i) =>
+    `<rect x="${x0 + i * w / n}" y="40" width="${w / n + .5}" height="130" fill="${syr(id).color}"/>`).join("");
+  ["icecream", "azuki", "mochi", "snowcap"].forEach(t =>
+    $("t" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", !b.tops.includes(t)));
+  const parts = [];
+  if (b.size) parts.push(size_(b.size).label);
+  if (n) parts.push(b.syrups.map(syr).map(y => y.label).join(", "));
+  if (b.tops.length) parts.push("with " + b.tops.map(id => top_(id).label.toLowerCase()).join(", "));
+  $("extras").textContent = parts.length ? parts.join(" · ") : "Pick a size to start.";
+  $("coneSvg").setAttribute("aria-label", "Your cone: " + (parts.length ? parts.join(", ") : "empty"));
+  const c = state.queue.find(q => q.id === state.selected);
+  $("forWho").innerHTML = c ? `Making this for <b>${c.name}</b> (#${c.id})` : "";
+}
+
 function render() {
   $("day").textContent = state.day; $("time").textContent = state.time;
   $("cash").textContent = state.cash.toFixed(2); $("served").textContent = state.served;
   $("best").textContent = best().toFixed(2);
+  $("timebar").style.width = (state.time / 60 * 100) + "%";
+  $("clock").classList.toggle("late", state.running && state.time <= 10);
 
-  $("queue").innerHTML = state.queue.length ? state.queue.map(q => `
-    <div class="cust ${q.id === state.selected ? "sel" : ""}" data-id="${q.id}">
-      <div class="name">${q.name}</div>
-      <div class="say">"${q.say}"</div>
-      <div class="order">${orderText(q.order)}</div>
-      <div class="bar"><i style="width:${(q.left / q.patience) * 100}%;background:${q.left / q.patience < .33 ? "#ef476f" : "#06d6a0"}"></i></div>
-    </div>`).join("") : `<p style="color:#777">No one in line… yet.</p>`;
-  document.querySelectorAll(".cust").forEach(el => el.onclick = () => { state.selected = +el.dataset.id; render(); });
+  renderQueue();
+  renderCone();
 
   const b = state.build;
-  $("dome").className = "dome " + (b.size || "");
-  $("dome").innerHTML = b.syrups.length ? b.syrups.map(id => `<span style="background:${SYRUPS.find(x => x.id === id).color}"></span>`).join("") : "";
-  $("snowcap").style.display = b.tops.includes("snowcap") ? "block" : "none";
-  const ex = b.tops.filter(t => t !== "snowcap").map(id => TOPS.find(x => x.id === id).label);
-  $("extras").textContent = ex.length ? "with " + ex.join(", ") : "";
-
-  $("sizes").innerHTML = SIZES.map((s, i) => `<button class="${b.size === s.id ? "on" : ""}" data-s="${s.id}">${i + 1} · ${s.label}</button>`).join("");
-  $("syrups").innerHTML = SYRUPS.map((s, i) => `<button class="${b.syrups.includes(s.id) ? "on" : ""}" style="border-left:8px solid ${s.color}" data-y="${s.id}">${SYRUP_KEYS[i].toUpperCase()} · ${s.label}</button>`).join("");
-  $("tops").innerHTML = TOPS.map((t, i) => `<button class="${b.tops.includes(t.id) ? "on" : ""}" data-t="${t.id}">${TOP_KEYS[i].toUpperCase()} · ${t.label}</button>`).join("");
-  document.querySelectorAll("[data-s]").forEach(el => el.onclick = () => pickSize(el.dataset.s));
-  document.querySelectorAll("[data-y]").forEach(el => el.onclick = () => addSyrup(el.dataset.y));
-  document.querySelectorAll("[data-t]").forEach(el => el.onclick = () => toggleTop(el.dataset.t));
+  document.querySelectorAll("[data-s]").forEach(el => el.setAttribute("aria-pressed", b.size === el.dataset.s));
+  document.querySelectorAll("[data-y]").forEach(el => {
+    const at = b.syrups.indexOf(el.dataset.y);
+    el.setAttribute("aria-pressed", at >= 0);
+    const cap = el.querySelector(".cap");
+    cap.querySelector(".order")?.remove();
+    if (at >= 0) cap.insertAdjacentHTML("beforeend", `<span class="order">${at + 1}</span>`);
+  });
+  document.querySelectorAll("[data-t]").forEach(el => el.setAttribute("aria-pressed", b.tops.includes(el.dataset.t)));
 }
 
 let toastId;
-function toast(msg, color) {
-  $("toast").textContent = msg; $("toast").style.color = color || "#0b6e7f";
-  clearTimeout(toastId); toastId = setTimeout(() => $("toast").textContent = "", 2600);
+function toast(msg, kind) {
+  const t = $("toast");
+  t.className = kind || "good";
+  t.innerHTML = "";
+  const s = document.createElement("span"); s.textContent = msg; t.appendChild(s);
+  clearTimeout(toastId); toastId = setTimeout(() => { t.innerHTML = ""; t.className = ""; }, 2600);
 }
 
 // ---------- Sound (tiny beeps, no files) ----------
@@ -306,20 +730,27 @@ function beep(freq, dur = .07) {
 
 // ---------- Keyboard ----------
 document.addEventListener("keydown", e => {
-  if (!state.running) return;
+  if (!state.running || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
+  const onButton = e.target.closest && e.target.closest("button");
   if ("123".includes(k) && k.length === 1) pickSize(SIZES[+k - 1].id);
   else if (SYRUP_KEYS.includes(k) && k.length === 1) addSyrup(SYRUPS[SYRUP_KEYS.indexOf(k)].id);
   else if (TOP_KEYS.includes(k) && k.length === 1) toggleTop(TOPS[TOP_KEYS.indexOf(k)].id);
-  else if (k === "enter") serve();
+  else if (k === "enter") {
+    // Enter on a focused button presses that button; anywhere else it serves.
+    if (onButton && onButton.id !== "serve") return;
+    e.preventDefault(); serve();
+  }
   else if (k === "backspace") { e.preventDefault(); clearBuild(); }
 });
 
 $("trash").onclick = clearBuild;
 $("serve").onclick = serve;
 $("start").onclick = startDay;
+buildControls();
 state = fresh();
 render();
+$("start").focus();
 </script>
 </body>
 </html>
