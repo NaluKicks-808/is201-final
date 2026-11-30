@@ -4,99 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evan's Island Eats</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- My own stylesheet, written from scratch -->
     <link rel="stylesheet" href="css/scratch.css">
 </head>
 <body>
-    <!-- Fixed top bar: navigation back to the professional pages -->
-    <div id="topbar">
-        <span class="brand">Evan's Island Eats</span>
-        <div>
+
+    <!-- Counter bar: sticks to the top, links home and around this page -->
+    <div id="counter">
+        <a class="sign" href="#top">Island Eats</a>
+        <div class="jump">
+            <a href="#plates">Foods</a>
+            <a href="#order">How to order</a>
+            <a href="#video">Video</a>
+            <a href="#tourism">Tourism data</a>
+            <a href="#app">Game</a>
+        </div>
+        <div class="away">
             <a href="../index.html">Home</a>
             <a href="../resume.html">Résumé</a>
-            <a href="shave-ice-rush.html">Shave Ice Rush</a>
+        </div>
+    </div>
+
+    <!-- Awning: the striped top of a shave ice stand, with syrup dripping off it -->
+    <div id="awning" aria-hidden="true">
+        <div class="drips">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+                <path fill="#E5383B" d="M0 0H400V18C392 18 388 46 378 46S366 20 356 20 346 34 336 34 326 18 300 18 268 52 254 52 242 22 220 22 196 40 184 40 172 18 150 18 128 30 118 30 104 18 80 18 62 44 50 44 36 18 20 18 4 26 0 26Z"/>
+                <path fill="#F6B40E" d="M400 0H800V18C790 18 780 56 766 56S748 20 736 20 714 30 700 30 684 18 664 18 640 40 628 40 612 18 590 18 568 48 556 48 540 20 520 20 500 32 488 32 470 18 448 18 428 38 416 38 404 18 400 18Z"/>
+                <path fill="#1B8FD2" d="M800 0H1200V26C1192 26 1186 18 1176 18 1160 18 1152 46 1140 46S1122 18 1106 18 1084 34 1072 34 1058 18 1040 18 1016 54 1002 54 986 20 968 20 948 32 936 32 920 18 900 18 878 44 866 44 852 18 832 18 816 28 806 28 800 18 800 18Z"/>
+            </svg>
         </div>
     </div>
 
     <div id="page">
-        <!-- Sidebar: on-page anchors -->
-        <div id="sidebar">
-            <strong>On this page</strong>
-            <ul>
-                <li><a href="#home-foods">Foods from home</a></li>
-                <li><a href="#order">How to order shave ice</a></li>
-                <li><a href="#video">The video</a></li>
-                <li><a href="#tourism">Hawaiʻi tourism data</a></li>
-                <li><a href="#app">My web app</a></li>
-            </ul>
+
+        <!-- Hero: the stand sign and the shave ice -->
+        <div id="top" class="hero">
+            <div class="hero-words">
+                <h1>Evan's Island Eats</h1>
+                <p class="lede">I grew up in Hawaiʻi. These are the foods I miss most at BYU, and the one dessert I will defend forever: shave ice. Not "shaved." Shave.</p>
+            </div>
+            <div class="hero-cone">
+                <img src="images/shave-ice.svg" alt="Rainbow shave ice in a paper cup with strawberry, lilikoʻi and blue Hawaiʻi syrup" width="320" height="360">
+                <div class="price-tag">$4.50<br><small>small</small></div>
+            </div>
         </div>
 
-        <div id="content">
-            <div class="card">
-                <h1>Food from home</h1>
-                <p>I grew up in Hawaiʻi. This page is about the food I miss most at BYU, and the one dessert I will defend forever: shave ice. (Not "shaved." Shave.)</p>
-            </div>
-
-            <div class="card" id="home-foods">
-                <div class="badge">Top 3</div>
-                <h2>Foods I miss from home</h2>
-                <div class="pics">
-                    <img src="images/shave-ice.svg" alt="Rainbow shave ice in a paper cone" width="240">
-                    <img src="images/spam-musubi.svg" alt="Spam musubi wrapped in nori" width="300">
+        <!-- The three foods, set out on the counter -->
+        <div id="plates" class="section">
+            <h2>What I miss from home</h2>
+            <div class="plate-row">
+                <div class="plate">
+                    <img src="images/shave-ice.svg" alt="Shave ice in a paper cup" width="160" height="180">
+                    <h3>Shave ice</h3>
+                    <p>Ice shaved so fine it takes syrup like snow. Nothing like a snow cone.</p>
                 </div>
-                <ul>
-                    <li>Shave ice</li>
-                    <li>Spam musubi</li>
-                    <li>Poke</li>
-                </ul>
+                <div class="plate">
+                    <img src="images/spam-musubi.svg" alt="Spam musubi wrapped in a band of nori" width="200" height="150">
+                    <h3>Spam musubi</h3>
+                    <p>Grilled Spam, teriyaki glaze, rice, nori. Every gas station sells it, and they're all good.</p>
+                </div>
+                <div class="plate">
+                    <img src="images/poke.svg" alt="Shoyu ahi poke in a blue bowl" width="200" height="150">
+                    <h3>Poke</h3>
+                    <p>Raw ahi, shoyu, sesame oil, green onion. Bought by the pound at the grocery store.</p>
+                </div>
             </div>
+        </div>
 
-            <div class="card" id="order">
-                <div class="badge">Local tip</div>
-                <h2>How to order shave ice like a local</h2>
-                <ol>
-                    <li>Pick your size (small is never small).</li>
-                    <li>Pick up to three syrups. Classic combos:
-                        <ul>
-                            <li>Rainbow: strawberry, pineapple, blue raspberry</li>
-                            <li>Tiger's blood: strawberry, coconut</li>
-                            <li>Lilikoʻi with li hing mui</li>
-                        </ul>
-                    </li>
-                    <li>Add toppings:
-                        <ul>
-                            <li>Vanilla ice cream on the bottom</li>
-                            <li>Azuki beans or mochi balls</li>
-                            <li>A "snow cap" of condensed milk</li>
-                        </ul>
-                    </li>
-                    <li>Eat it fast. It is melting.</li>
-                </ol>
-            </div>
+        <!-- The menu board: ordering is a real sequence, so the steps are numbered -->
+        <div id="order" class="board">
+            <h2>How to order shave ice like a local</h2>
+            <ol class="steps">
+                <li>
+                    <strong>Pick a size.</strong> Small is never small.
+                </li>
+                <li>
+                    <strong>Pick up to three syrups.</strong> The classic combos:
+                    <ul>
+                        <li>Rainbow: strawberry, pineapple, blue raspberry</li>
+                        <li>Tiger's blood: strawberry and coconut</li>
+                        <li>Lilikoʻi with li hing mui powder on top</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Add toppings.</strong>
+                    <ul>
+                        <li>Vanilla ice cream on the bottom</li>
+                        <li>Azuki beans or mochi balls</li>
+                        <li>A "snow cap" of condensed milk</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Eat it fast.</strong> It is already melting.
+                </li>
+            </ol>
+        </div>
 
-            <div class="card" id="video">
-                <h2>Watch: the story of Hawaiian shave ice</h2>
+        <!-- Video -->
+        <div id="video" class="section media">
+            <h2>Watch: the story of Hawaiian shave ice</h2>
+            <p class="note">From PBS Hawaiʻi's ʻONO! series.</p>
+            <div class="frame-wrap">
                 <iframe class="frame video" src="https://www.youtube.com/embed/hOzfQAWf-F0" title="The Legacy of Hawaiian Shave Ice" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
+        </div>
 
-            <div class="card" id="tourism">
-                <h2>Hawaiʻi tourism, 2016–2018 (interactive)</h2>
-                <p>A live Tableau Public dashboard by Renee Wahle. Hover and click to explore.</p>
+        <!-- Live Tableau dashboard -->
+        <div id="tourism" class="section media">
+            <h2>Who comes to Hawaiʻi, 2016–2018</h2>
+            <p class="note">A live Tableau Public dashboard by Renee Wahle. Pick a month, hover a market, and the numbers change.</p>
+            <div class="frame-wrap">
                 <iframe class="frame tableau" src="https://public.tableau.com/views/HawaiiiTourism2016-2018/Dashboard-HI?:showVizHome=no&:embed=true&:toolbar=yes" title="Hawaii Tourism 2016-2018 Tableau dashboard"></iframe>
             </div>
+        </div>
 
-            <div class="card" id="app">
-                <div class="badge">Play</div>
-                <h2>My web app: Shave Ice Rush</h2>
-                <p>A shave ice stand game I built with AI. Customers walk up with orders; build the right cone before they lose patience.</p>
-                <a class="app-link" href="shave-ice-rush.html">Play Shave Ice Rush</a>
+        <!-- The web app, styled like an order ticket -->
+        <div id="app" class="ticket">
+            <div class="ticket-words">
+                <h2>Run the stand yourself</h2>
+                <p>Shave Ice Rush is a game I built with AI. Customers line up with orders. Build each cone right and serve it before they give up.</p>
             </div>
-
-            <p><a href="#page">Back to top</a></p>
+            <a class="play" href="shave-ice-rush.html">Play Shave Ice Rush</a>
         </div>
 
-        <div id="footer">
-            <p>Built from a blank HTML file by Evan Foster for IS 201. <a href="../index.html">Back to my main site</a></p>
-        </div>
+        <p class="back"><a href="#top">Back to the top</a></p>
     </div>
+
+    <div id="footer">
+        <p>Made from a blank HTML file by Evan Foster for IS 201. <a href="../index.html">Back to my main site</a></p>
+    </div>
+
 </body>
 </html>

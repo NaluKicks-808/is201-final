@@ -1,148 +1,255 @@
-/* scratch.css: Evan's own stylesheet for the from-scratch page (no Bootstrap). */
+/* scratch.css: Evan's own stylesheet for the from-scratch page (no Bootstrap).
+   Idea: the page is a shave ice stand. Striped awning with syrup dripping off it,
+   a sign-painted name, a dark menu board, and an order ticket for the game. */
 
-/* 1. Whole page: custom background color, font family, font color */
+/* 1. Colors kept in one place */
+:root {
+    --ice: #EEF7F8;        /* shaved ice, the page background */
+    --ink: #102A43;        /* deep ocean navy, the text and the menu board */
+    --strawberry: #E5383B;
+    --lilikoi: #F6B40E;
+    --blue: #1B8FD2;       /* blue Hawaiʻi syrup */
+    --ti: #2D7D46;         /* ti leaf green */
+    --white: #FFFFFF;
+}
+
+/* 2. Whole page: custom background color plus a static "ice crystal" background image,
+      one font family for reading, one font color */
 body {
     margin: 0;
-    background-color: #fdf6ec;
-    color: #2b2b2b;
-    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--ice);
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .9) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, .7) 0 1.5px, transparent 2.5px);
+    background-size: 46px 46px, 31px 31px;
+    color: var(--ink);
+    font-family: "Karla", "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
     line-height: 1.6;
 }
 
-/* 2. Headings: own font family and color */
-h1, h2, h3 {
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    color: #0b6e7f;
+/* 3. Headings: hand-painted stand-sign lettering */
+h1, h2, .sign {
+    font-family: "Shrikhand", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ink);
 }
+h2 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 18px; }
+h3 { font-size: 22px; margin: 14px 0 4px; font-weight: 800; }
 
-/* 3. Links */
-a {
-    color: #c2410c;
-    font-weight: bold;
-}
-a:hover {
-    color: #0b6e7f;
-}
+/* 4. Links and keyboard focus */
+a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+a:hover { color: var(--strawberry); }
+a:focus-visible { outline: 3px solid var(--lilikoi); outline-offset: 3px; border-radius: 4px; }
 
-/* 4. Top bar div: fixed to the top of the window */
-#topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 56px;
-    padding: 0 24px;
-    background-color: #0b6e7f;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+/* 5. Awning div: three syrup stripes, with a drip div absolutely positioned under it */
+#awning {
+    position: relative;
+    height: 26px;
+    background: linear-gradient(90deg, var(--strawberry) 0 33.33%, var(--lilikoi) 33.33% 66.66%, var(--blue) 66.66%);
     z-index: 10;
 }
-#topbar a {
-    color: #ffffff;
-    margin-left: 18px;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-}
-#topbar .brand {
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-/* 5. Page div: centered with margin auto, pushed below the fixed bar */
-#page {
-    scroll-margin-top: 0;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 80px 20px 40px;
-}
-
-/* 6. Sidebar div: floats left and sticks while scrolling */
-#sidebar {
-    position: sticky;
-    top: 76px;
-    float: left;
-    width: 210px;
-    padding: 16px;
-    background-color: #ffffff;
-    border: 2px solid #f4c27a;
-    border-radius: 12px;
-}
-#sidebar ul {
-    padding-left: 18px;
-    margin: 8px 0 0;
-}
-
-/* 7. Main content div: sits to the right of the sidebar */
-#content {
-    margin-left: 260px;
-}
-
-/* 8. Cards: blocks of content with a relative position so the badge can sit on them */
-.card {
-    position: relative;
-    background-color: #ffffff;
-    border: 1px solid #ead9bf;
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin-bottom: 22px;
-    scroll-margin-top: 76px;
-}
-
-/* 9. Badge div: absolutely positioned in the card's top-right corner */
-.badge {
+.drips {
     position: absolute;
-    top: -12px;
-    right: 18px;
-    background-color: #ef476f;
-    color: #ffffff;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    font-size: 13px;
-    padding: 3px 12px;
-    border-radius: 999px;
+    top: 26px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    transform-origin: top;
+    animation: drip 1.4s ease-out 0.2s both;   /* the one moment of motion: syrup runs down once */
+    pointer-events: none;
 }
+.drips svg { width: 100%; height: 100%; display: block; }
+@keyframes drip { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
 
-/* 10. Images side by side */
-.pics img {
-    margin: 0 16px 10px 0;
-    border-radius: 12px;
-    max-width: 100%;
-    height: auto;
+/* 6. Counter bar div: sticks to the top of the window while you scroll */
+#counter {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 14px 32px;
+    background-color: var(--ink);
 }
+#counter a { color: var(--white); text-decoration: none; font-size: 16px; }
+#counter a:hover { color: var(--lilikoi); }
+#counter .sign { font-size: 24px; color: var(--lilikoi); margin-right: auto; }
+#counter .jump, #counter .away { display: flex; gap: 20px; }
+#counter .away { padding-left: 20px; border-left: 2px solid rgba(255, 255, 255, .25); }
 
-/* 11. Video and Tableau frames scale to the card */
-.frame {
-    width: 100%;
-    border: 0;
-    border-radius: 10px;
+/* 7. Page div: centered with margin auto */
+#page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
 }
-.video { aspect-ratio: 16 / 9; }
-.tableau { height: 720px; }
+#page > div { scroll-margin-top: 80px; }   /* anchors land below the sticky bar */
 
-/* 12. App call-out */
-.app-link {
-    display: inline-block;
-    background-color: #06d6a0;
-    color: #073b4c;
-    padding: 10px 18px;
-    border-radius: 10px;
-    text-decoration: none;
+/* 8. Hero div: a two-column grid, the cone on the right with a price tag pinned to it */
+.hero {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 96px 0 64px;
 }
-
-/* 13. Footer */
-#footer {
-    clear: both;
+.hero h1 {
+    font-size: clamp(52px, 7.6vw, 96px);
+    margin: 0 0 24px;
+    color: var(--strawberry);
+    text-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-3deg);
+}
+.lede { font-size: 22px; max-width: 30em; margin: 0; }
+.hero-cone { position: relative; justify-self: center; }
+.hero-cone img { width: 100%; max-width: 320px; height: auto; display: block; }
+.price-tag {
+    position: absolute;          /* sits on top of the cone image */
+    top: 36%;
+    right: -18px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background-color: var(--lilikoi);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.05;
+    display: grid;
+    place-content: center;
     text-align: center;
-    color: #6b6b6b;
-    font-size: 14px;
-    padding-top: 20px;
+    transform: rotate(12deg);
+    border: 3px solid var(--ink);
+}
+.price-tag small { font-size: 14px; font-weight: 600; }
+
+/* 9. Sections */
+.section { padding: 56px 0; }
+.note { margin: -8px 0 22px; max-width: 40em; }
+
+/* 10. Plates: the three foods set on white plates along a counter line */
+.plate-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    border-bottom: 10px solid var(--ink);
+    padding-bottom: 28px;
+}
+.plate img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    padding: 18px;
+    background-color: var(--white);
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    box-sizing: border-box;
+}
+.plate p { margin: 0; max-width: 22em; }
+
+/* 11. Menu board: dark board, big painted numbers for the four ordering steps */
+.board {
+    background-color: var(--ink);
+    color: var(--white);
+    border-radius: 6px;
+    padding: 48px 56px;
+    margin: 40px 0;
+    box-shadow: 10px 10px 0 var(--blue);
+}
+.board h2 { color: var(--lilikoi); }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 22px 76px;
+    min-height: 56px;
+}
+.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -8px;
+    font-family: "Shrikhand", Georgia, serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--strawberry);
+}
+.steps strong { color: var(--lilikoi); }
+.steps ul { margin: 8px 0 0; padding-left: 22px; }
+.steps ul li::marker { color: var(--blue); }
+
+/* 12. Video and Tableau frames */
+.frame-wrap {
+    border: 4px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--white);
+    box-shadow: 10px 10px 0 var(--strawberry);
+}
+#tourism .frame-wrap { box-shadow: 10px 10px 0 var(--ti); }
+.frame { display: block; width: 100%; border: 0; }
+.video { aspect-ratio: 16 / 9; }
+.tableau { height: 760px; }
+
+/* 13. Order ticket for the web app: notched edges cut out of the paper */
+.ticket {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 56px 0 24px;
+    padding: 36px 48px;
+    background:
+        radial-gradient(circle at 0 50%, var(--ice) 0 18px, transparent 19px),
+        radial-gradient(circle at 100% 50%, var(--ice) 0 18px, transparent 19px),
+        var(--lilikoi);
+    border-top: 3px dashed var(--ink);
+    border-bottom: 3px dashed var(--ink);
+}
+.ticket-words { flex: 1; }
+.ticket h2 { margin-bottom: 8px; }
+.ticket p { margin: 0; max-width: 34em; }
+.play {
+    flex-shrink: 0;
+    background-color: var(--strawberry);
+    color: var(--white);
+    padding: 16px 26px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 18px;
+}
+.play:hover { color: var(--white); background-color: var(--ink); }
+
+/* 14. Footer */
+.back { text-align: right; margin: 0 0 40px; }
+#footer {
+    background-color: var(--ink);
+    color: var(--white);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 15px;
+}
+#footer a { color: var(--lilikoi); }
+
+/* Small screens: one column, the counter bar wraps */
+@media (max-width: 820px) {
+    #counter { flex-wrap: wrap; gap: 10px 18px; padding: 12px 18px; }
+    #counter .sign { width: 100%; }
+    #counter .jump { flex-wrap: wrap; gap: 6px 14px; }
+    #counter .away { border-left: 0; padding-left: 0; }
+    .hero { grid-template-columns: 1fr; padding-top: 72px; }
+    .plate-row { grid-template-columns: 1fr; }
+    .board { padding: 32px 24px; }
+    .ticket { flex-direction: column; align-items: flex-start; padding: 32px 28px; }
+    .tableau { height: 600px; }
 }
 
-/* Small screens: sidebar stacks on top */
-@media (max-width: 760px) {
-    #sidebar { position: static; float: none; width: auto; margin-bottom: 20px; }
-    #content { margin-left: 0; }
-    #topbar a { margin-left: 10px; font-size: 14px; }
-    .tableau { height: 560px; }
+/* People who turn off motion get no drip */
+@media (prefers-reduced-motion: reduce) {
+    .drips { animation: none; }
 }

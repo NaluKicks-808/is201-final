@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-labelledby="t">
+  <title id="t">Shoyu ahi poke in a bowl with green onion and sesame</title>
+  <ellipse cx="160" cy="214" rx="118" ry="14" fill="#102A43" opacity=".12"/>
+  <!-- ahi cubes -->
+  <g stroke="#102A43" stroke-width="4" stroke-linejoin="round">
+    <path d="M88 108 L122 92 L148 110 L116 128 Z" fill="#C8323F"/>
+    <path d="M140 96 L176 84 L198 104 L162 118 Z" fill="#B02A36"/>
+    <path d="M186 104 L224 96 L240 118 L202 128 Z" fill="#C8323F"/>
+    <path d="M112 122 L150 112 L170 132 L132 142 Z" fill="#9E2430"/>
+    <path d="M166 120 L204 116 L218 136 L180 144 Z" fill="#C8323F"/>
+  </g>
+  <!-- green onion and sesame -->
+  <g fill="#7BB661"><rect x="128" y="100" width="12" height="6" rx="3"/><rect x="196" y="112" width="12" height="6" rx="3"/><rect x="154" y="130" width="12" height="6" rx="3"/></g>
+  <g fill="#FFF8EC"><circle cx="110" cy="114" r="2.5"/><circle cx="172" cy="100" r="2.5"/><circle cx="214" cy="126" r="2.5"/><circle cx="146" cy="124" r="2.5"/></g>
+  <!-- bowl -->
+  <path d="M52 136 L268 136 C262 190 214 210 160 210 C106 210 58 190 52 136 Z" fill="#1B8FD2" stroke="#102A43" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M70 158 C120 170 200 170 250 158" stroke="#FFFFFF" stroke-width="5" fill="none" opacity=".7"/>
+</svg>
